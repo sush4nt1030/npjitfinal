@@ -1,5 +1,35 @@
 [
   {
+    "id": "nisc-community-partner-hackfest-2026",
+    "title": "NISC is the official Community Partner of HackFest 2026",
+    "category": "Community",
+    "date": "2026-12-11",
+    "dateText": "",
+    "author": "NISC Team",
+    "featured": true,
+    "excerpt": "Nepalgunj IT Students Community is officially the Community Partner of HackFest 2026 – Provincial Hackathon Banke, a 36-hour hackathon at Lumbini Technological University, Nepalgunj, on 24–26 December 2026.",
+    "body": [
+      "We’re proud to share that Nepalgunj IT Students Community (NISC) is the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, organised by Cyberium Technologies Pvt. Ltd.",
+      "## About HackFest 2026",
+      "HackFest 2026 is a 36-hour team hackathon for +2 and bachelor’s students. Teams take on real-world challenges, build a working prototype and present a live demo. Tracks include AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech.",
+      "Date: 24–26 December 2026. Venue: Lumbini Technological University, Nepalgunj, Banke.",
+      "## What the partnership means",
+      "As Community Partner, NISC will help spread the word across colleges in Nepalgunj, connect students with the hackathon, and support members who want to form teams and take part.",
+      "## Get involved",
+      "Registration, team rules, prizes and the full schedule are on the official website, hackfest.cyberiumtech.com.np. Looking for teammates? Ask in the NISC community groups. Let’s build something great together! #HackFest2026"
+    ],
+    "links": [
+      {
+        "label": "Event details",
+        "href": "events/event.html?id=hackfest-2026-provincial-hackathon-banke"
+      },
+      {
+        "label": "Official HackFest website",
+        "href": "https://hackfest.cyberiumtech.com.np/"
+      }
+    ]
+  },
+  {
     "id": "wordcamp-nepal-2027",
     "title": "WordCamp Nepal 2027 is coming to Nepalgunj",
     "category": "Community",

@@ -4,13 +4,13 @@
     "id": "hackfest-2026-provincial-hackathon-banke",
     "type": "competition",
     "label": "HackFest 2026",
-    "summary": "HackFest 2026 is a 36-hour team hackathon for +2 and bachelor’s students. Teams work on real-world challenges and present working demos. Nepalgunj IT Students Community (NISC) is a Community Partner.",
+    "summary": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team hackathon for +2 and bachelor’s students at Lumbini Technological University, Nepalgunj, on 24–26 December 2026. Nepalgunj IT Students Community (NISC) is the official Community Partner.",
     "topic": "Student innovation, teamwork, and technology prototyping",
-    "start": "",
-    "end": "",
-    "allDay": false,
+    "start": "2026-12-24T00:00:00+05:45",
+    "end": "2026-12-26T23:59:00+05:45",
+    "allDay": true,
     "dateText": "24–26 December 2026",
-    "timeText": "36-hour hackathon",
+    "timeText": "36-hour hackathon · exact times on the official website",
     "status": "upcoming",
     "venue": "Lumbini Technological University, Nepalgunj, Banke, Nepal",
     "venueMapUrl": "https://maps.app.goo.gl/F7TYVzaP5DwqQsti8",
@@ -19,15 +19,32 @@
     "poster": "",
     "posterAlt": "",
     "website": {
-      "href": "",
-      "label": "https://hackfest.cyberiumtech.com.np/"
+      "href": "https://hackfest.cyberiumtech.com.np/",
+      "label": "hackfest.cyberiumtech.com.np"
     },
     "description": [
-      "Participants can explore tracks including AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech, and HealthTech. Nepalgunj IT Students Community (NISC) joins as a Community Partner, helping promote the event and connect local students and colleges with the opportunity to participate."
+      "HackFest 2026 brings student teams from Banke and beyond together for 36 hours of building. Teams pick a real-world problem, design a solution, build a working prototype, and present a live demo to the judges.",
+      "## Tracks",
+      "Teams can build in one of six tracks: AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech, and HealthTech.",
+      "## NISC is the official Community Partner",
+      "Nepalgunj IT Students Community (NISC) is the official Community Partner of HackFest 2026. NISC helps spread the word, connects students and colleges in Nepalgunj with the hackathon, and supports members who want to form teams and take part.",
+      "## How to take part",
+      "Registration, team rules, prizes and the full schedule are published by the organiser on the official HackFest 2026 website, hackfest.cyberiumtech.com.np. NISC members looking for teammates can ask in the NISC community groups."
     ],
-    "purpose": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team competition organised by Cyberium Technologies. It brings +2 and bachelor’s students together at Lumbini Technological University in Nepalgunj to tackle real-world problems, develop a prototype, and present a working demo.",
-    "audience": [],
-    "outcomes": [],
+    "purpose": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team competition organised by Cyberium Technologies Pvt. Ltd. It brings +2 and bachelor’s students together at Lumbini Technological University in Nepalgunj to tackle real-world problems, build a prototype and present a working demo. NISC supports it as the official Community Partner.",
+    "audience": [
+      "+2 students",
+      "Bachelor’s students",
+      "Developers",
+      "Designers",
+      "Student innovators"
+    ],
+    "outcomes": [
+      "How to turn a real-world problem into a working prototype in 36 hours",
+      "Teamwork, planning and pitching under real time pressure",
+      "Hands-on experience in AI, Web3, cybersecurity, FinTech, EdTech or HealthTech",
+      "New connections with students, mentors and the tech community in Nepalgunj"
+    ],
     "agenda": [],
     "speakers": [],
     "registration": {
@@ -41,13 +58,48 @@
     "live": false,
     "cancelled": false,
     "highlights": [
-      "6-hour team hackathon · Real-world challenges and working demos · Open to +2 and bachelor’s students · NISC joins as a Community Partner"
+      "36-hour team hackathon",
+      "Six tracks: AI & ML, Web3 & Blockchain, Cybersecurity, FinTech, EdTech, HealthTech",
+      "Open to +2 and bachelor’s students",
+      "Real-world challenges and working demos",
+      "Organised by Cyberium Technologies Pvt. Ltd.",
+      "NISC is the official Community Partner"
     ],
     "feedback": [],
-    "faqs": [],
+    "faqs": [
+      {
+        "q": "Who can take part?",
+        "a": "HackFest 2026 is open to +2 and bachelor’s students. Participants compete in teams."
+      },
+      {
+        "q": "When and where is it?",
+        "a": "24–26 December 2026 at Lumbini Technological University, Nepalgunj, Banke. It is a 36-hour hackathon."
+      },
+      {
+        "q": "How do I register?",
+        "a": "Registration, team size, fees (if any), prizes and rules are published on the official website, hackfest.cyberiumtech.com.np. Always follow the organiser’s official details."
+      },
+      {
+        "q": "Is HackFest a NISC event?",
+        "a": "HackFest 2026 is organised by Cyberium Technologies Pvt. Ltd. NISC is the official Community Partner and helps students in Nepalgunj learn about it, form teams and take part."
+      },
+      {
+        "q": "Which tracks are there?",
+        "a": "AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech."
+      }
+    ],
     "milestone": "",
     "tags": [
-      "HackFest 2026, Provincial Hackathon Banke, Hackathon, Nepalgunj, Banke, NISC, Community Partner, Student Innovation, Cyberium Technologies"
+      "HackFest 2026",
+      "hackathon",
+      "Provincial Hackathon Banke",
+      "community partner",
+      "partnership",
+      "Cyberium Technologies",
+      "Lumbini Technological University",
+      "Nepalgunj",
+      "Banke",
+      "student innovation"
     ]
   },
   {
