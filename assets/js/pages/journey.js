@@ -8,7 +8,7 @@
   var filterEl = document.getElementById('journey-filter');
   if (!T || !host) return;
 
-  var KIND = { formation: ['Formation', 'flag'], team: ['Team', 'users'], session: ['Session', 'book'], workshop: ['Workshop', 'wrench'], event: ['Event', 'calendar'], launch: ['Launch', 'rocket'], achievement: ['Achievement', 'award'], future: ['Planned', 'sparkles'] };
+  var KIND = { formation: ['Formation', 'flag'], team: ['Team', 'users'], session: ['Session', 'book'], workshop: ['Workshop', 'wrench'], event: ['Event', 'calendar'], launch: ['Launch', 'rocket'], achievement: ['Achievement', 'award'], partnership: ['Partnership', 'handshake'], future: ['Planned', 'sparkles'] };
   var kind = 'all';
 
   function node(m, n) {
@@ -19,7 +19,7 @@
     return '<div class="jnode' + (n % 2 ? ' jnode--alt' : '') + (m.future ? ' jnode--future' : '') + '" data-kind="' + E(m.kind) + '">' +
       '<span class="jnode__dot" aria-hidden="true"></span>' +
       '<article class="card card--link jnode__card" data-reveal><div class="card__body">' +
-        '<p class="jnode__date">' + I('calendar') + (d ? N.fmtDateLong(d) : F(m.dateText)) + '</p>' +
+        '<p class="jnode__date">' + I('calendar') + (m.dateText ? F(m.dateText) : (d ? N.fmtDateLong(d) : '')) + '</p>' +
         '<div class="cluster cluster--sm"><span class="tag tag--accent">' + I(k[1]) + k[0] + '</span>' + (m.future ? '<span class="pill pill--upcoming">What’s next</span>' : '') + '</div>' +
         '<h3 class="card__title"><a class="card__link" href="' + U('discover/milestone.html?id=' + m.id) + '">' + F(m.title) + '</a></h3>' +
         '<p class="card__text">' + F(m.summary) + '</p>' +

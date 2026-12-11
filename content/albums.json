@@ -1,5 +1,19 @@
 [
   {
+    "id": "hackfest-2026",
+    "title": "HackFest 2026 · Community Partner",
+    "event": "hackfest-2026-provincial-hackathon-banke",
+    "dateText": "24–26 December 2026",
+    "description": "NISC is the official Community Partner of HackFest 2026 – Provincial Hackathon Banke."
+  },
+  {
+    "id": "innex-2026",
+    "title": "INNEX 2026 · Community Partner",
+    "event": "innex-2026",
+    "dateText": "5–7 Mangsir 2083",
+    "description": "NISC was an official Community Partner of INNEX 2026, Sudurpaschim’s first national-level hackathon, presented by ICEC-FWU."
+  },
+  {
     "id": "wordcamp-nepal-2027",
     "title": "WordCamp Nepal 2027",
     "event": "wordcamp-nepal-2027",

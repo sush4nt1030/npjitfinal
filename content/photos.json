@@ -1,5 +1,29 @@
 [
   {
+    "album": "hackfest-2026",
+    "src": "/assets/img/hackfest.jpg",
+    "w": 1254,
+    "h": 1254,
+    "alt": "HackFest 2026 logo",
+    "caption": "HackFest 2026 · NISC is the official Community Partner"
+  },
+  {
+    "album": "innex-2026",
+    "src": "/assets/img/events/innex-2026-nisc-community-partner.jpg",
+    "w": 1200,
+    "h": 1200,
+    "alt": "NISC announcement: NISC is an official Community Partner of INNEX 2026, a 48-hour national-level hackathon organised by ICEC-FWU",
+    "caption": "NISC × INNEX 2026: “Building connections. Inspiring innovation.”"
+  },
+  {
+    "album": "innex-2026",
+    "src": "/assets/img/events/innex-2026-welcoming-nisc.jpg",
+    "w": 1080,
+    "h": 1350,
+    "alt": "ICEC-FWU poster welcoming Nepalgunj IT Student’s Connect (NISC) as Community Partner of INNEX 2026",
+    "caption": "ICEC-FWU welcomes NISC as Community Partner of INNEX 2026"
+  },
+  {
     "album": "wordcamp-nepal-2027",
     "src": "/assets/img/events/wordcamp-nepal-2027-poster.jpg",
     "w": 1200,

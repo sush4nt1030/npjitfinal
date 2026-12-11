@@ -163,6 +163,85 @@
     ]
   },
   {
+    "id": "innex-2026-community-partner",
+    "phase": "now",
+    "kind": "partnership",
+    "date": "2026-11-21",
+    "dateText": "5–7 Mangsir 2083",
+    "title": "NISC becomes Community Partner of INNEX 2026",
+    "summary": "NISC’s first official hackathon partnership: Community Partner of INNEX 2026, a 48-hour national-level hackathon presented by ICEC-FWU, Far Western University.",
+    "story": [
+      "In Mangsir 2083, NISC became an official Community Partner of INNEX 2026 (Innovation × Excellence), a 48-hour national-level hackathon presented by ICEC-FWU, the Innovative Computer Engineering Club of Far Western University. INNEX was promoted as Sudurpaschim’s first national-level hackathon and ran on 5–7 Mangsir 2083.",
+      "It was the first time NISC officially partnered with a hackathon. NISC shared the news with the message “Building connections. Inspiring innovation.” and spread the word among students in Nepalgunj and across western Nepal.",
+      "ICEC-FWU welcomed NISC publicly as its Community Partner, thanking NISC “for spreading the word and growing the tech community across western Nepal.” For a student community that started as an online group, it was a sign that NISC had become a recognised part of the region’s tech scene."
+    ],
+    "people": [
+      "ICEC-FWU (organiser)",
+      "Team NISC"
+    ],
+    "outcomes": [
+      "NISC’s first official community partnership with a hackathon",
+      "Recognition from ICEC-FWU for growing the tech community across western Nepal",
+      "New connections with student builders in Sudurpaschim"
+    ],
+    "photos": [
+      "/assets/img/events/innex-2026-nisc-community-partner.jpg",
+      "/assets/img/events/innex-2026-welcoming-nisc.jpg"
+    ],
+    "event": "innex-2026",
+    "links": [
+      {
+        "label": "INNEX 2026 event page",
+        "href": "events/event.html?id=innex-2026"
+      },
+      {
+        "label": "Official INNEX website",
+        "href": "https://innex.icecfwu.org/"
+      }
+    ]
+  },
+  {
+    "id": "hackfest-2026-community-partner",
+    "phase": "now",
+    "kind": "partnership",
+    "date": "2026-12-11",
+    "dateText": "December 2026",
+    "title": "NISC becomes Community Partner of HackFest 2026",
+    "summary": "Weeks after INNEX, NISC becomes the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, a 36-hour hackathon in Nepalgunj on 24–26 December 2026.",
+    "story": [
+      "Only weeks after INNEX 2026, NISC became the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, organised by Cyberium Technologies Pvt. Ltd. This time the hackathon comes to NISC’s home city: Lumbini Technological University, Nepalgunj, on 24–26 December 2026.",
+      "HackFest 2026 is a 36-hour team hackathon for +2 and bachelor’s students, with tracks in AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech. It also features a School Project Showcase for school students.",
+      "As Community Partner, NISC is spreading the word across colleges in Nepalgunj, connecting students with registration and the showcase, and helping members find teammates. Two hackathon partnerships in one season show how far the community has come since 2023."
+    ],
+    "people": [
+      "Cyberium Technologies Pvt. Ltd. (organiser)",
+      "Team NISC"
+    ],
+    "outcomes": [
+      "NISC’s second official hackathon partnership, and the first in Nepalgunj",
+      "Students in Nepalgunj connected with registration and the School Project Showcase",
+      "A growing role for NISC in the region’s student tech events"
+    ],
+    "photos": [
+      "/assets/img/hackfest.jpg"
+    ],
+    "event": "hackfest-2026-provincial-hackathon-banke",
+    "links": [
+      {
+        "label": "HackFest 2026 event page",
+        "href": "events/event.html?id=hackfest-2026-provincial-hackathon-banke"
+      },
+      {
+        "label": "Register on the official website",
+        "href": "https://hackfest.cyberiumtech.com.np/register"
+      },
+      {
+        "label": "School Project Showcase",
+        "href": "https://hackfest.cyberiumtech.com.np/showcase"
+      }
+    ]
+  },
+  {
     "id": "wordcamp-nepal-2027",
     "phase": "next",
     "kind": "event",

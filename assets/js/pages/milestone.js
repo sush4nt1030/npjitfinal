@@ -18,7 +18,7 @@
   var title = P(m.title) || 'Upcoming milestone';
   N.setTitle(title, P(m.summary));
   var d = N.parseDate(m.date);
-  var dateHtml = d ? N.fmtDateLong(d) : F(m.dateText);
+  var dateHtml = m.dateText ? F(m.dateText) : (d ? N.fmtDateLong(d) : '');
   var ev = m.event && N.events ? ui.byId(N.events, m.event) : null;
   var photos = (m.photos || []).map(function (src, i) { return { src: U(src), alt: title + ' photo ' + (i + 1), title: title, meta: [dateHtml] }; });
 
@@ -43,7 +43,7 @@
   }
 
   var prev = list[idx - 1], next = list[idx + 1];
-  var aside = '<div class="side-card"><h2>Milestone facts</h2><dl class="dl-grid"><dt>Chapter</dt><dd>' + E(phase.label) + '</dd><dt>Date</dt><dd>' + dateHtml + '</dd><dt>Type</dt><dd>' + E(({ formation: 'Formation', team: 'Team', session: 'Session', workshop: 'Workshop', event: 'Event', launch: 'Launch', achievement: 'Achievement', future: 'Planned' })[m.kind] || m.kind) + '</dd>' +
+  var aside = '<div class="side-card"><h2>Milestone facts</h2><dl class="dl-grid"><dt>Chapter</dt><dd>' + E(phase.label) + '</dd><dt>Date</dt><dd>' + dateHtml + '</dd><dt>Type</dt><dd>' + E(({ formation: 'Formation', team: 'Team', session: 'Session', workshop: 'Workshop', event: 'Event', launch: 'Launch', achievement: 'Achievement', partnership: 'Partnership', future: 'Planned' })[m.kind] || m.kind) + '</dd>' +
     (ev ? '<dt>Event</dt><dd><a href="' + N.eventUrl(ev) + '">' + E(N.eventName(ev)) + '</a></dd>' : '') + '</dl>' +
     '<a class="btn btn--secondary btn--block" href="' + U('discover/our-journey.html') + '">' + I('route') + 'Back to the journey</a></div>' +
     '<div class="side-card side-card--plain"><h3>Help us keep the archive accurate</h3><p class="text-2" style="font-size:.93rem">Have photos, dates or details about this milestone? Send them to the team.</p><a class="link-arrow" href="' + U('contact.html?topic=archive') + '">Contribute to the archive ' + I('arrow-right') + '</a></div>';

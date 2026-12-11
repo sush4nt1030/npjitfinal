@@ -97,7 +97,7 @@
         "a": "AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech."
       }
     ],
-    "milestone": "",
+    "milestone": "hackfest-2026-community-partner",
     "tags": [
       "HackFest 2026",
       "hackathon",
@@ -130,6 +130,100 @@
         "href": "https://hackfest.cyberiumtech.com.np/",
         "icon": "globe"
       }
+    ]
+  },
+  {
+    "title": "INNEX 2026 – National-Level Hackathon",
+    "id": "innex-2026",
+    "type": "competition",
+    "label": "INNEX 2026",
+    "summary": "INNEX 2026 was a 48-hour national-level hackathon, billed as Sudurpaschim’s first, presented by ICEC-FWU (Innovative Computer Engineering Club, Far Western University) on 5–7 Mangsir 2083. Nepalgunj IT Students Community (NISC) was an official Community Partner.",
+    "topic": "Innovation × Excellence: building solutions in 48 hours",
+    "start": "2026-11-21T00:00:00+05:45",
+    "end": "2026-11-23T23:59:00+05:45",
+    "allDay": true,
+    "dateText": "5–7 Mangsir 2083",
+    "timeText": "48-hour hackathon",
+    "status": "completed",
+    "venue": "Sudurpaschim Province, Nepal (hosted by ICEC-FWU, Far Western University)",
+    "venueMapUrl": "",
+    "organizer": "ICEC-FWU – Innovative Computer Engineering Club, Far Western University",
+    "banner": "/assets/img/events/innex-2026-nisc-community-partner.jpg",
+    "poster": "/assets/img/events/innex-2026-welcoming-nisc.jpg",
+    "posterAlt": "ICEC-FWU poster welcoming Nepalgunj IT Student’s Connect (NISC) as Community Partner of INNEX 2026, 5–7 Mangsir 2083, innex.icecfwu.org",
+    "website": {
+      "href": "https://innex.icecfwu.org/",
+      "label": "innex.icecfwu.org"
+    },
+    "description": [
+      "INNEX 2026, short for Innovation × Excellence, was a 48-hour national-level hackathon presented by ICEC-FWU, the Innovative Computer Engineering Club of Far Western University (established 2023). It was promoted as Sudurpaschim’s first national-level hackathon and took place on 5–7 Mangsir 2083.",
+      "## NISC as Community Partner",
+      "Nepalgunj IT Students Community (NISC) was an official Community Partner of INNEX 2026. NISC announced the partnership with the message “Building connections. Inspiring innovation.” and helped spread the word among students in Nepalgunj and western Nepal.",
+      "ICEC-FWU welcomed NISC as its Community Partner and thanked the community “for spreading the word and growing the tech community across western Nepal.”",
+      "## Why it matters",
+      "INNEX 2026 was NISC’s first official community partnership with a hackathon. It connected NISC with student builders across Sudurpaschim and opened the way for the next partnership, HackFest 2026 in Nepalgunj."
+    ],
+    "purpose": "INNEX 2026 brought student innovators together for 48 hours to build solutions as Sudurpaschim’s first national-level hackathon. NISC supported it as an official Community Partner, helping connect students from Nepalgunj and western Nepal with the event.",
+    "audience": [
+      "Student developers",
+      "Engineering and IT students",
+      "Designers",
+      "Innovators across Nepal"
+    ],
+    "outcomes": [],
+    "agenda": [],
+    "speakers": [],
+    "registration": {
+      "open": false,
+      "url": "",
+      "deadlineText": "",
+      "seats": null,
+      "spotsLeft": null,
+      "full": false,
+      "note": ""
+    },
+    "live": false,
+    "cancelled": false,
+    "highlights": [
+      "48-hour national-level hackathon",
+      "Sudurpaschim’s first national-level hackathon",
+      "Presented by ICEC-FWU, Far Western University",
+      "NISC was an official Community Partner",
+      "NISC’s first hackathon community partnership"
+    ],
+    "feedback": [],
+    "faqs": [
+      {
+        "q": "Who organised INNEX 2026?",
+        "a": "INNEX 2026 was presented by ICEC-FWU, the Innovative Computer Engineering Club of Far Western University."
+      },
+      {
+        "q": "What was NISC’s role?",
+        "a": "NISC was an official Community Partner. It helped spread the word and connect students from Nepalgunj and western Nepal with the hackathon."
+      },
+      {
+        "q": "Where can I learn more?",
+        "a": "Visit the official website, innex.icecfwu.org."
+      }
+    ],
+    "links": [
+      {
+        "label": "Official INNEX website",
+        "href": "https://innex.icecfwu.org/",
+        "icon": "globe"
+      }
+    ],
+    "milestone": "innex-2026-community-partner",
+    "tags": [
+      "INNEX 2026",
+      "hackathon",
+      "national-level hackathon",
+      "ICEC-FWU",
+      "Far Western University",
+      "Sudurpaschim",
+      "community partner",
+      "partnership",
+      "Innovation × Excellence"
     ]
   },
   {

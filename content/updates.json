@@ -63,6 +63,39 @@
     ]
   },
   {
+    "id": "nisc-community-partner-innex-2026",
+    "title": "Looking back: NISC was a Community Partner of INNEX 2026",
+    "category": "Community",
+    "date": "2026-12-11",
+    "dateText": "",
+    "author": "NISC Team",
+    "featured": false,
+    "excerpt": "Before HackFest, NISC was an official Community Partner of INNEX 2026, Sudurpaschim’s first national-level hackathon, presented by ICEC-FWU on 5–7 Mangsir 2083.",
+    "body": [
+      "We’re proud to share that Nepalgunj IT Students Community (NISC) was an official Community Partner of INNEX 2026, a 48-hour national-level hackathon presented by ICEC-FWU, the Innovative Computer Engineering Club of Far Western University.",
+      "## About INNEX 2026",
+      "INNEX (Innovation × Excellence) was promoted as Sudurpaschim’s first national-level hackathon. It took place on 5–7 Mangsir 2083.",
+      "## Thank you, ICEC-FWU",
+      "ICEC-FWU welcomed NISC as its Community Partner and thanked us “for spreading the word and growing the tech community across western Nepal.” It was NISC’s first official hackathon partnership, and we’re grateful for the trust.",
+      "## What’s next",
+      "Weeks later, NISC became the official Community Partner of HackFest 2026 in Nepalgunj. Building connections. Inspiring innovation."
+    ],
+    "links": [
+      {
+        "label": "INNEX 2026 event page",
+        "href": "events/event.html?id=innex-2026"
+      },
+      {
+        "label": "Official INNEX website",
+        "href": "https://innex.icecfwu.org/"
+      },
+      {
+        "label": "Our Journey",
+        "href": "discover/our-journey.html"
+      }
+    ]
+  },
+  {
     "id": "wordcamp-nepal-2027",
     "title": "WordCamp Nepal 2027 is coming to Nepalgunj",
     "category": "Community",
