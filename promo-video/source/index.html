@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+:root{--bg:#05060c;--ink:#f4f6ff;--lime:#c8ff3e;--cyan:#3ee6ff;--blue:#2f6bff;--pink:#ff3e9a;--mute:#8d94b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Mukta',sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas#bg{position:absolute;inset:0}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
+.scene.on{display:flex}
+.anim{animation-play-state:paused!important;animation-fill-mode:both!important}
+.disp{font-family:'Unbounded',sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.95}
+.mono{font-family:'JetBrains Mono',monospace}
+.np{font-family:'Mukta',sans-serif;font-weight:800}
+.lime{color:var(--lime)}.cyan{color:var(--cyan)}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px var(--lime)}
+/* keyframes */
+@keyframes fadeUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slam{0%{opacity:0;transform:scale(2.6) rotate(-4deg);filter:blur(10px)}55%{opacity:1;transform:scale(.94) rotate(0);filter:blur(0)}75%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideL{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.4}}
+@keyframes drop{0%{opacity:0;transform:translateY(-500px)}60%{opacity:1;transform:translateY(20px)}80%{transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:scale(3) rotate(-12deg)}60%{opacity:1;transform:scale(.92) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+@keyframes ripple{from{opacity:.8;transform:translate(-50%,-50%) scale(0)}to{opacity:0;transform:translate(-50%,-50%) scale(3)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* S1 terminal */
+.term{width:880px;border-radius:28px;background:rgba(10,14,28,.85);border:2px solid rgba(62,230,255,.35);box-shadow:0 0 80px rgba(62,230,255,.18);text-align:left;overflow:hidden}
+.term__bar{display:flex;gap:12px;padding:22px 26px;border-bottom:2px solid rgba(255,255,255,.08)}
+.term__bar i{width:20px;height:20px;border-radius:50%;background:#ff5f57}.term__bar i:nth-child(2){background:#febc2e}.term__bar i:nth-child(3){background:#28c840}
+.term__body{padding:34px 36px 40px;font-family:'JetBrains Mono',monospace;font-size:36px;line-height:1.6;min-height:300px;white-space:pre}
+.caret{display:inline-block;width:20px;height:40px;background:var(--lime);vertical-align:-6px}
+.bignp{font-size:150px;line-height:1.05;margin-top:70px}
+/* S2 */
+.rays{position:absolute;width:2200px;height:2200px;left:50%;top:50%;margin:-1100px 0 0 -1100px;background:repeating-conic-gradient(from 0deg,rgba(200,255,62,.10) 0 6deg,transparent 6deg 18deg);border-radius:50%;mask:radial-gradient(circle,#000 0,transparent 60%)}
+.logo{width:940px;filter:drop-shadow(0 0 40px rgba(255,255,255,.25)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+/* S3 */
+.ring{position:relative;width:760px;height:760px}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring__num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num{font-family:'Unbounded';font-weight:900;font-size:340px;line-height:.9;color:var(--lime);text-shadow:0 0 60px rgba(200,255,62,.45)}
+/* S4 */
+.word{font-size:230px}
+.word small{display:block;font-family:'Mukta';font-weight:800;font-size:78px;letter-spacing:0;color:var(--cyan);margin-top:6px}
+/* S5 tracks */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:920px;margin-top:60px}
+.card{position:relative;border-radius:28px;padding:34px 30px 34px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.14);text-align:left;overflow:hidden;min-height:250px}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--c)}
+.card .n{font-family:'JetBrains Mono';font-weight:700;font-size:28px;color:var(--c)}
+.card .t{font-family:'Unbounded';font-weight:800;font-size:50px;line-height:1.05;margin-top:16px}
+.card .g{position:absolute;right:22px;bottom:12px;font-family:'Unbounded';font-weight:900;font-size:110px;color:var(--c);opacity:.18}
+/* S6 */
+.pillbig{font-family:'Unbounded';font-weight:900;font-size:86px;padding:30px 50px;border-radius:40px;border:4px solid var(--lime);margin:18px 0;display:block}
+.team{display:flex;gap:26px;margin-top:50px}
+.team span{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:44px;color:#04101f}
+/* S7 */
+.cal{width:760px;border-radius:40px;overflow:hidden;background:#fff;color:#05060c;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.cal__top{background:var(--lime);font-family:'Unbounded';font-weight:900;font-size:64px;padding:26px 0;letter-spacing:.06em}
+.cal__d{font-family:'Unbounded';font-weight:900;font-size:150px;line-height:1;padding:36px 0 10px}
+.cal__y{font-family:'JetBrains Mono';font-weight:700;font-size:40px;padding-bottom:36px;color:#3b4160}
+.pin{width:120px;height:120px;margin:70px auto 20px}
+.place{font-family:'Unbounded';font-weight:900;font-size:62px;line-height:1.08}
+/* S8 */
+.badge{font-family:'Unbounded';font-weight:900;font-size:44px;background:var(--pink);color:#fff;padding:14px 34px;border-radius:16px;transform:rotate(-4deg)}
+.live{display:inline-flex;align-items:center;gap:20px;font-family:'JetBrains Mono';font-weight:700;font-size:48px;color:#ff4d4d;margin-top:44px}
+.live i{width:30px;height:30px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 30px #ff4d4d}
+.url{font-family:'JetBrains Mono';font-weight:700;font-size:36px;padding:22px 34px;border-radius:20px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);margin-top:46px;white-space:nowrap}
+/* S9 */
+.stampbox{font-family:'Unbounded';font-weight:900;font-size:150px;color:var(--lime);border:12px solid var(--lime);border-radius:40px;padding:10px 50px 26px;margin-top:20px;text-shadow:0 0 50px rgba(200,255,62,.5);box-shadow:0 0 70px rgba(200,255,62,.25)}
+.browser{width:920px;border-radius:26px;background:#0d1124;border:2px solid rgba(255,255,255,.16);margin-top:70px;overflow:hidden;text-align:left}
+.browser__bar{padding:24px 28px;font-family:'JetBrains Mono';font-weight:700;font-size:33px;background:rgba(255,255,255,.06);white-space:nowrap}
+.browser__body{padding:44px;display:flex;justify-content:center}
+.btn{position:relative;font-family:'Unbounded';font-weight:900;font-size:56px;background:var(--lime);color:#05060c;padding:30px 70px;border-radius:999px;overflow:hidden}
+.btn .rp{position:absolute;left:50%;top:50%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.7)}
+.cursor{position:absolute;width:70px;height:70px}
+/* S10 */
+.ncard{background:#fff;border-radius:36px;padding:34px 56px;margin-top:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ncard img{width:470px;display:block}
+.small{font-family:'JetBrains Mono';font-weight:700;font-size:30px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+/* subtitles */
+#sub{position:absolute;left:60px;right:60px;bottom:120px;text-align:center;font-family:'Mukta';font-weight:700;font-size:50px;line-height:1.25;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+#sub span{background:rgba(5,6,12,.72);padding:8px 22px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#brand{position:absolute;left:0;right:0;top:80px;display:flex;justify-content:space-between;padding:0 64px;font-family:'JetBrains Mono';font-weight:700;font-size:26px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65));pointer-events:none}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px);pointer-events:none}
+#prog{position:absolute;left:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<!-- S1 0–4 -->
+<section class="scene" data-s="0" data-e="4" id="s1">
+  <div class="term anim" style="animation:fadeUp .5s ease-out .1s"><div class="term__bar"><i></i><i></i><i></i></div><div class="term__body" id="typed"></div></div>
+  <div class="bignp np anim" style="animation:slam .6s cubic-bezier(.2,.8,.2,1) 2.0s">नेपालगन्जमा<br><span class="lime">पहिलो पटक!</span></div>
+</section>
+
+<!-- S2 4–8 -->
+<section class="scene" data-s="4" data-e="8" id="s2">
+  <div class="rays anim" style="animation:spin 20s linear 4s"></div>
+  <div class="chip anim" style="animation:fadeUp .5s ease-out 4.7s;margin-bottom:60px"><span class="dot"></span>NISC presents</div>
+  <img class="logo anim" src="hackfest-logo.png" style="animation:slam .7s cubic-bezier(.2,.8,.2,1) 4.0s">
+  <div class="disp anim" style="font-size:56px;margin-top:70px;animation:wipe .6s ease-out 5.2s">PROVINCIAL<br>HACKATHON <span class="lime">BANKE</span></div>
+  <div class="np anim" style="font-size:54px;color:var(--cyan);margin-top:34px;animation:fadeUp .5s ease-out 5.9s">प्रोभिन्सियल ह्याकाथन बाँके</div>
+</section>
+
+<!-- S3 8–12 -->
+<section class="scene" data-s="8" data-e="12" id="s3">
+  <div class="ring anim" style="animation:popIn .5s ease-out 8s">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="#c8ff3e" stroke-width="4" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7"/></svg>
+    <div class="ring__num"><div class="num" id="num">00</div><div class="disp" style="font-size:80px">HOURS</div></div>
+  </div>
+  <div class="np anim" style="font-size:84px;margin-top:60px;animation:fadeUp .5s ease-out 9.8s">३६ घण्टा · <span class="lime">नन-स्टप!</span></div>
+  <div class="chip anim" style="margin-top:30px;animation:fadeUp .5s ease-out 10.4s">36-hour team hackathon</div>
+</section>
+
+<!-- S4 12–16 -->
+<section class="scene" data-s="12" data-e="16" id="s4">
+  <div class="word disp anim" style="animation:slideL .35s cubic-bezier(.2,.8,.2,1) 12.0s">IDEA<small>आइडिया</small></div>
+  <div class="word disp anim lime" style="margin-top:40px;animation:slideR .35s cubic-bezier(.2,.8,.2,1) 12.8s">CODE<small>कोड</small></div>
+  <div class="word disp anim" style="margin-top:40px;animation:slideL .35s cubic-bezier(.2,.8,.2,1) 13.6s">DEMO<small>लाइभ डेमो</small></div>
+  <div class="chip anim" style="margin-top:70px;animation:fadeUp .5s ease-out 14.4s">Real-world problems → working prototypes</div>
+</section>
+
+<!-- S5 16–22 -->
+<section class="scene" data-s="16" data-e="22" id="s5">
+  <div class="disp anim" style="font-size:120px;animation:slam .5s ease-out 16s"><span class="lime">6</span> TRACKS</div>
+  <div class="np anim" style="font-size:60px;color:var(--cyan);margin-top:20px;animation:fadeUp .4s ease-out 16.4s">तपाईंको ट्र्याक कुन?</div>
+  <div class="grid">
+    <div class="card anim" style="--c:#c8ff3e;animation:popIn .4s ease-out 16.9s"><div class="n">01</div><div class="t">AI &amp; Machine Learning</div><div class="g">AI</div></div>
+    <div class="card anim" style="--c:#3ee6ff;animation:popIn .4s ease-out 17.5s"><div class="n">02</div><div class="t">Web3 &amp; Blockchain</div><div class="g">W3</div></div>
+    <div class="card anim" style="--c:#ff3e9a;animation:popIn .4s ease-out 18.1s"><div class="n">03</div><div class="t">Cyber&shy;security</div><div class="g">#</div></div>
+    <div class="card anim" style="--c:#ffb23e;animation:popIn .4s ease-out 18.7s"><div class="n">04</div><div class="t">FinTech</div><div class="g">₹</div></div>
+    <div class="card anim" style="--c:#8b7bff;animation:popIn .4s ease-out 19.3s"><div class="n">05</div><div class="t">EdTech</div><div class="g">Ed</div></div>
+    <div class="card anim" style="--c:#3effa1;animation:popIn .4s ease-out 19.9s"><div class="n">06</div><div class="t">HealthTech</div><div class="g">+</div></div>
+  </div>
+</section>
+
+<!-- S6 22–26 -->
+<section class="scene" data-s="22" data-e="26" id="s6">
+  <div class="small anim" style="animation:fadeIn .4s 22s">Who can join?</div>
+  <div class="np anim" style="font-size:118px;line-height:1.05;margin:24px 0 40px;animation:fadeUp .5s ease-out 22.1s">को-को <span class="lime">भाग लिन सक्छन्?</span></div>
+  <span class="pillbig anim" style="animation:slideL .4s ease-out 22.7s">+2 STUDENTS</span>
+  <span class="pillbig anim" style="border-color:var(--cyan);animation:slideR .4s ease-out 23.2s">BACHELOR'S</span>
+  <div class="team"><span class="anim" style="animation:popIn .3s ease-out 23.9s">01</span><span class="anim" style="animation:popIn .3s ease-out 24.1s">02</span><span class="anim" style="animation:popIn .3s ease-out 24.3s">03</span><span class="anim" style="animation:popIn .3s ease-out 24.5s">04</span></div>
+  <div class="np anim" style="font-size:66px;margin-top:30px;animation:fadeUp .4s ease-out 24.6s">टिम बनाउनुहोस्, <span class="lime">तयार हुनुहोस्!</span></div>
+</section>
+
+<!-- S7 26–32 -->
+<section class="scene" data-s="26" data-e="32" id="s7">
+  <div class="cal anim" style="animation:drop .7s ease-out 26s"><div class="cal__top">DECEMBER</div><div class="cal__d">24–26</div><div class="cal__y">2026 · 36 HOURS</div></div>
+  <svg class="pin anim" viewBox="0 0 24 24" style="animation:drop .6s ease-out 28.4s"><path fill="#c8ff3e" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+  <div class="place anim" style="animation:wipe .6s ease-out 28.9s">LUMBINI TECHNOLOGICAL<br>UNIVERSITY</div>
+  <div class="np anim" style="font-size:54px;color:var(--cyan);margin-top:20px;animation:fadeUp .4s ease-out 29.5s">लुम्बिनी प्राविधिक विश्वविद्यालय</div>
+  <div class="chip anim" style="margin-top:30px;animation:fadeUp .4s ease-out 30s"><span class="dot"></span>Nepalgunj, Banke</div>
+</section>
+
+<!-- S8 32–36 -->
+<section class="scene" data-s="32" data-e="36" id="s8">
+  <div class="badge anim" style="animation:popIn .4s ease-out 32.1s">ALSO LIVE</div>
+  <div class="disp anim" style="font-size:118px;margin-top:50px;animation:slam .5s ease-out 32.4s">SCHOOL<br>PROJECT<br><span class="lime">SHOWCASE</span></div>
+  <div class="np anim" style="font-size:62px;margin-top:40px;animation:fadeUp .4s ease-out 33.1s">स्कुलका विद्यार्थीहरूका लागि</div>
+  <div class="live anim" style="animation:fadeIn .3s 33.5s"><i class="anim" style="animation:pulse 1s ease-in-out 33.5s infinite"></i>LIVE NOW</div>
+  <div class="url anim" style="animation:fadeUp .4s ease-out 34s">hackfest.cyberiumtech.com.np/showcase</div>
+</section>
+
+<!-- S9 36–42 -->
+<section class="scene" data-s="36" data-e="42" id="s9">
+  <div class="disp anim" style="font-size:96px;animation:fadeUp .4s ease-out 36s">REGISTRATION</div>
+  <div class="stampbox anim" style="animation:stamp .5s cubic-bezier(.2,.8,.2,1) 36.5s">OPEN</div>
+  <div class="np anim" style="font-size:70px;margin-top:40px;animation:fadeUp .4s ease-out 37.2s">अहिले नै <span class="lime">दर्ता गर्नुहोस्!</span></div>
+  <div class="browser anim" style="animation:fadeUp .5s ease-out 37.6s">
+    <div class="browser__bar">🔒 <span id="urltyped"></span></div>
+    <div class="browser__body"><div class="btn" id="regbtn">REGISTER<span class="rp anim" style="animation:ripple .7s ease-out 40.4s"></span></div></div>
+  </div>
+  <svg class="cursor anim" id="cursor" viewBox="0 0 24 24"><path fill="#fff" stroke="#000" stroke-width="1.2" d="M4 2l16 9-7 1.5L16 20l-3 1.5-3.2-7.4L4 18z"/></svg>
+</section>
+
+<!-- S10 42–48 -->
+<section class="scene" data-s="42" data-e="48" id="s10">
+  <img class="anim" src="hackfest-logo.png" style="width:760px;animation:popIn .5s ease-out 42s;filter:drop-shadow(0 0 30px rgba(255,255,255,.2))">
+  <div class="small anim" style="margin-top:44px;animation:fadeIn .4s 42.5s">Organised by</div>
+  <div class="disp anim" style="font-size:52px;margin-top:14px;animation:fadeUp .4s ease-out 42.6s">CYBERIUM TECHNOLOGIES</div>
+  <div style="width:700px;height:3px;background:rgba(255,255,255,.15);margin:50px 0 40px" class="anim" ></div>
+  <div class="chip anim" style="animation:fadeUp .4s ease-out 43.3s;border-color:var(--lime);color:var(--lime)"><span class="dot"></span>Official Community Partner</div>
+  <div class="ncard anim" style="animation:popIn .5s ease-out 43.7s"><img src="nisc-logo.png"></div>
+  <div class="np anim" style="font-size:72px;margin-top:50px;animation:fadeUp .4s ease-out 44.6s">आउनुहोस्, <span class="lime">सँगै बनाऔं!</span></div>
+  <div class="mono anim" style="font-size:32px;color:var(--mute);margin-top:22px;animation:fadeIn .4s 45.2s">nepalgunjitcommunity.com</div>
+</section>
+
+<div id="brand"><span>NISC × HackFest 2026</span><span id="clock">#HackFest2026</span></div>
+<div id="sub"><span id="subtxt"></span></div>
+<div id="scan"></div><div id="vign"></div><div id="flash"></div><div id="prog"></div>
+</div>
+
+<script>
+const DUR=48;
+const SUBS=[
+ [0.3,3.8,'नेपालगन्जमा पहिलो पटक… यस्तो ह्याकाथन हुँदैछ!'],
+ [4.2,7.8,'ह्याकफेस्ट २०२६ — प्रोभिन्सियल ह्याकाथन बाँके!'],
+ [8.2,11.8,'छत्तीस घण्टा, नन-स्टप — आइडिया, कोड र टिमवर्क।'],
+ [12.2,15.8,'समस्या छान्नुहोस्, समाधान बनाउनुहोस्, लाइभ डेमो देखाउनुहोस्।'],
+ [16.2,21.8,'एआई, वेब थ्री, साइबर सेक्युरिटी, फिनटेक, एडटेक र हेल्थटेक — तपाईंको ट्र्याक कुन?'],
+ [22.2,25.8,'प्लस टु र ब्याचलर्सका विद्यार्थीहरू — टिम बनाउनुहोस्, तयार हुनुहोस्!'],
+ [26.2,31.8,'डिसेम्बर २४ देखि २६, लुम्बिनी प्राविधिक विश्वविद्यालय, नेपालगन्ज।'],
+ [32.2,35.8,'स्कुलका विद्यार्थीहरूका लागि स्कुल प्रोजेक्ट शोकेस पनि लाइभ छ!'],
+ [36.2,41.8,'रजिस्ट्रेसन खुला छ — अहिले नै दर्ता गर्नुहोस्!'],
+ [42.2,47.4,'आयोजक: साइबेरियम टेक्नोलोजिज · कम्युनिटी पार्टनर: निस्क। सँगै बनाऔं!']
+];
+const CUTS=[4,8,12,16,22,26,32,36,42];
+const TERM=['> nepalgunj.init()','> loading hackathon...','> status: FIRST TIME IN NEPALGUNJ'];
+const URL='hackfest.cyberiumtech.com.np/register';
+const ctx=document.getElementById('bg').getContext('2d');
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function ease(x){x=clamp(x,0,1);return 1-Math.pow(1-x,3)}
+const PAL=['#3ee6ff','#c8ff3e','#c8ff3e','#3ee6ff','#8b7bff','#3ee6ff','#c8ff3e','#ff3e9a','#c8ff3e','#3ee6ff'];
+function sceneIdx(t){let i=0;for(const c of CUTS){if(t>=c)i++;}return i}
+function drawBg(t){
+  const W=1080,H=1920,si=sceneIdx(t),col=PAL[si];
+  ctx.fillStyle='#05060c';ctx.fillRect(0,0,W,H);
+  // glow blobs
+  const g1=ctx.createRadialGradient(W*0.2+Math.sin(t*.4)*120,H*0.25,0,W*0.2,H*0.25,900);g1.addColorStop(0,col+'33');g1.addColorStop(1,'transparent');ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
+  const g2=ctx.createRadialGradient(W*0.85,H*0.8+Math.cos(t*.3)*150,0,W*0.85,H*0.8,900);g2.addColorStop(0,'#2f6bff33');g2.addColorStop(1,'transparent');ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  // perspective grid floor
+  ctx.save();ctx.strokeStyle=col+'2e';ctx.lineWidth=2;
+  const hz=H*0.62,vx=W/2;
+  for(let i=-14;i<=14;i++){ctx.beginPath();ctx.moveTo(vx,hz);ctx.lineTo(vx+i*260,H);ctx.stroke();}
+  const sp=(t*0.9)%1;
+  for(let k=0;k<14;k++){const z=(k+sp)/14;const y=hz+(H-hz)*z*z;ctx.globalAlpha=z;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.restore();
+  // top grid
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,.035)';ctx.lineWidth=1;for(let x=0;x<W;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,hz);ctx.stroke();}for(let y=0;y<hz;y+=60){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.restore();
+  // particles / binary
+  ctx.font='700 22px JetBrains Mono';
+  for(let i=0;i<70;i++){const x=rnd(i)*W,sp2=40+rnd(i+9)*120,y=(rnd(i+3)*H - t*sp2)%H;const yy=y<0?y+H:y;ctx.globalAlpha=.10+rnd(i+5)*.25;ctx.fillStyle=i%3?'#ffffff':col;ctx.fillText(rnd(i+Math.floor(t*4))>.5?'1':'0',x,yy);}
+  ctx.globalAlpha=1;
+}
+function typed(str,t0,cps,t){const n=clamp(Math.floor((t-t0)*cps),0,str.length);return str.slice(0,n)}
+function seek(t){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',t>=+s.dataset.s&&t<+s.dataset.e));
+  document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});
+  drawBg(t);
+  // terminal typing
+  let out='';const starts=[0.35,0.95,1.5];
+  TERM.forEach((l,i)=>{if(t>=starts[i])out+=(out?'\n':'')+typed(l,starts[i],38,t);});
+  document.getElementById('typed').innerHTML=out.replace(/FIRST TIME IN NEPALGUNJ/,'<span style="color:#c8ff3e">FIRST TIME IN NEPALGUNJ</span>')+(Math.floor(t*3)%2?'<span class="caret"></span>':'');
+  // counter
+  const c=ease((t-8.3)/1.4);document.getElementById('num').textContent=String(Math.round(c*36)).padStart(2,'0');
+  document.getElementById('arc').setAttribute('stroke-dashoffset',282.7*(1-c));
+  // url typing
+  document.getElementById('urltyped').textContent=typed(URL,38.1,24,t)+(t<40&&Math.floor(t*3)%2?'|':'');
+  // cursor path
+  const cur=document.getElementById('cursor');const p=ease((t-39.4)/0.9);
+  const bx=560,by=1300;cur.style.left=(900-(900-bx)*p)+'px';cur.style.top=(1800-(1800-by)*p)+'px';cur.style.opacity=t>39.3?1:0;
+  const press=t>40.35&&t<40.6;document.getElementById('regbtn').style.transform=press?'scale(.94)':'scale(1)';
+  // subs
+  const s=SUBS.find(x=>t>=x[0]&&t<x[1]);const st=document.getElementById('subtxt');st.textContent=s?s[2]:'';st.style.display=s?'inline':'none';
+  // flash + shake at cuts
+  let f=0,sh=0;for(const ct of CUTS.concat([2.0,36.5])){const d=t-ct;if(d>=0&&d<.25){f=Math.max(f,(1-d/.25)*.55);sh=Math.max(sh,1-d/.25);}}
+  if(t>=3.75&&t<4)f=Math.max(f,(t-3.75)/.25*.9);
+  document.getElementById('flash').style.opacity=f;
+  const stage=document.getElementById('stage');
+  const jx=(rnd(Math.floor(t*60))-.5)*30*sh,jy=(rnd(Math.floor(t*60)+7)-.5)*30*sh;
+  stage.style.transform=`translate(${jx}px,${jy}px)`;
+  stage.style.filter=sh>.3?`drop-shadow(${8*sh}px 0 0 rgba(255,0,80,.6)) drop-shadow(${-8*sh}px 0 0 rgba(0,220,255,.6))`:'none';
+  // fade out end
+  const fo=clamp((t-47.2)/.8,0,1);document.getElementById('flash').style.background=fo>0?'#000':'#fff';if(fo>0)document.getElementById('flash').style.opacity=fo;
+  document.getElementById('prog').style.width=(t/DUR*100)+'%';
+}
+window.seek=seek;window.DUR=DUR;
+document.fonts.ready.then(()=>{window.READY=true;seek(0)});
+</script>
+</body>
+</html>
