@@ -1,6 +1,11 @@
 # NISC × HackFest 2026 — promo video
 
-**File:** `NISC-HackFest-2026-promo.mp4` · 1080×1920 (9:16 vertical: Reels, TikTok, Facebook/YouTube Shorts, WhatsApp Status) · 48 s · 30 fps
+**Files:**
+- `NISC-HackFest-2026-promo-voiceover.mp4`: **final video with the Nepali voice-over**
+- `NISC-HackFest-2026-promo.mp4`: music and sound effects only, no voice
+- `NISC-HackFest-2026-voiceover-ne.mp3`: the voice track on its own
+
+Video format: · 1080×1920 (9:16 vertical: Reels, TikTok, Facebook/YouTube Shorts, WhatsApp Status) · 48 s · 30 fps
 
 Original music and sound effects are built in. On-screen Nepali subtitles show the voice-over script, so the video also works with the sound off.
 
@@ -25,7 +30,11 @@ Record each line so it **starts at the time shown** and finishes before the next
 
 नेपालगन्जमा पहिलो पटक… यस्तो ह्याकाथन हुँदैछ! ह्याकफेस्ट २०२६ — प्रोभिन्सियल ह्याकाथन बाँके! छत्तीस घण्टा, नन-स्टप — आइडिया, कोड र टिमवर्क। समस्या छान्नुहोस्, समाधान बनाउनुहोस्, लाइभ डेमो देखाउनुहोस्। एआई, वेब थ्री, साइबर सेक्युरिटी, फिनटेक, एडटेक र हेल्थटेक — तपाईंको ट्र्याक कुन? प्लस टु र ब्याचलर्सका विद्यार्थीहरू — टिम बनाउनुहोस्, तयार हुनुहोस्! डिसेम्बर २४ देखि २६, लुम्बिनी प्राविधिक विश्वविद्यालय, नेपालगन्ज। स्कुलका विद्यार्थीहरूका लागि स्कुल प्रोजेक्ट शोकेस पनि लाइभ छ! रजिस्ट्रेसन खुला छ — अहिले नै दर्ता गर्नुहोस्! आयोजक: साइबेरियम टेक्नोलोजिज · कम्युनिटी पार्टनर: निस्क। सँगै बनाऔं!
 
-## Adding a real voice-over
+## About the voice
+
+The voice-over is generated with an open-source Nepali neural voice: Piper “ne_NP chitwan medium”, CC0 dataset from OHF-Voice. Numbers and English words are written in Devanagari (दुई हजार छब्बीस, एआई, वेब थ्री…) so it pronounces them naturally. It is a synthetic voice, not a recorded person. To swap in a real voice artist later, use the steps below.
+
+## Replacing it with your own recording
 
 1. Record the script above in one take (phone voice memo is fine), following the timings. Export as `voice.wav` or `voice.mp3` into this folder.
 2. Run:
