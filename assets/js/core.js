@@ -123,6 +123,12 @@
     return N.fmtTime(s) + (en ? ' – ' + N.fmtTime(en) : '') + ' NPT';
   };
   N.regOpen = function (e) { return !!(e.registration && e.registration.open) && N.eventStatus(e) !== 'completed'; };
+  /* Registration link: the organiser's own form when registration.url is set, otherwise the NISC form. */
+  N.regExternal = function (e) { var u = e && e.registration && e.registration.url; return /^https?:\/\//i.test(u || '') ? u : ''; };
+  N.regLinkAttrs = function (e) {
+    var x = N.regExternal(e);
+    return x ? 'href="' + N.esc(x) + '" target="_blank" rel="noopener noreferrer"' : 'href="' + N.url('events/register.html?event=' + encodeURIComponent(e.id)) + '"';
+  };
   N.eventUrl = function (e) { return N.url('events/event.html?id=' + encodeURIComponent(e.id)); };
   N.findEvent = function (id) { return (N.events || []).filter(function (e) { return e.id === id; })[0]; };
 

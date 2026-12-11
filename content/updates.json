@@ -1,5 +1,38 @@
 [
   {
+    "id": "hackfest-2026-registration-open-showcase-live",
+    "title": "HackFest 2026: registration is open and the School Project Showcase is live",
+    "category": "Registration",
+    "date": "2026-12-11",
+    "dateText": "",
+    "author": "NISC Team",
+    "featured": true,
+    "excerpt": "Registration for HackFest 2026 – Provincial Hackathon Banke is now open, and the School Project Showcase is live. NISC is the official Community Partner.",
+    "body": [
+      "Big news for student builders in Nepalgunj! Registration for HackFest 2026 – Provincial Hackathon Banke is now open, and the School Project Showcase is live.",
+      "## Register for the hackathon",
+      "HackFest 2026 is a 36-hour team hackathon for +2 and bachelor’s students on 24–26 December 2026 at Lumbini Technological University, Nepalgunj. Tracks: AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech. Register on the official page: hackfest.cyberiumtech.com.np/register.",
+      "## School Project Showcase",
+      "School students can present their own technology projects in the HackFest 2026 School Project Showcase. See the details and take part at hackfest.cyberiumtech.com.np/showcase.",
+      "## NISC is here to help",
+      "As the official Community Partner, NISC is helping students in Nepalgunj find teammates and get involved. Ask in the NISC community groups if you need a team. #HackFest2026"
+    ],
+    "links": [
+      {
+        "label": "Register for HackFest 2026",
+        "href": "https://hackfest.cyberiumtech.com.np/register"
+      },
+      {
+        "label": "School Project Showcase",
+        "href": "https://hackfest.cyberiumtech.com.np/showcase"
+      },
+      {
+        "label": "Event details",
+        "href": "events/event.html?id=hackfest-2026-provincial-hackathon-banke"
+      }
+    ]
+  },
+  {
     "id": "nisc-community-partner-hackfest-2026",
     "title": "NISC is the official Community Partner of HackFest 2026",
     "category": "Community",

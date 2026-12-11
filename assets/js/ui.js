@@ -109,7 +109,7 @@
   ui.featureEvent = function (e, eyebrow) {
     var st = N.eventStatus(e);
     var actions = '<a class="btn btn--primary" href="' + N.eventUrl(e) + '">View event ' + I('arrow-right', 'i--arrow') + '</a>' +
-      (N.regOpen(e) ? '<a class="btn btn--secondary" href="' + U('events/register.html?event=' + e.id) + '">' + I('ticket') + 'Register now</a>' : '');
+      (N.regOpen(e) ? '<a class="btn btn--secondary" ' + N.regLinkAttrs(e) + '>' + I('ticket') + 'Register now</a>' : '');
     return '<article class="feature-event' + (e.template ? ' card--template' : '') + '" data-reveal>' +
       '<div class="feature-event__media">' + ui.eventMedia(e) + '<div class="card__badges"><span class="cluster cluster--sm">' + ui.pill(st, true) + (e.template ? ui.templatePill : '') + '</span>' + ui.dateBadge(e) + '</div></div>' +
       '<div class="feature-event__body"><span class="eyebrow">' + E(eyebrow || 'Featured event') + '</span>' +

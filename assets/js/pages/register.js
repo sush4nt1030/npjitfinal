@@ -36,6 +36,12 @@
     return;
   }
 
+  if (N.regExternal(e)) {
+    N.setTitle('Register: ' + name);
+    show(ui.empty({ icon: 'ticket', title: 'Register for ' + name + ' on the official website', text: 'Registration for this event is handled by the organiser, not by NISC. Use the official registration page.', actions: [{ label: 'Open official registration', href: N.regExternal(e), primary: true }, { label: 'View the event', href: 'events/event.html?id=' + e.id }] }));
+    return;
+  }
+
   /* Registration is open */
   N.setTitle('Register: ' + name, 'Register for ' + name + ', a NISC event in Nepalgunj.');
   var h1 = document.querySelector('.page-hero__title');

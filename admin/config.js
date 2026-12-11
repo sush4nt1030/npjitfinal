@@ -52,9 +52,10 @@
       lines('audience', 'Who can attend'), lines('outcomes', 'Learning outcomes'),
       rows('agenda', 'Agenda', [field('time', 'Time'), title, text('detail', 'Details')]),
       rows('speakers', 'Speakers', [name, field('role', 'Role'), text('bio', 'Bio'), image('photo', 'Photo'), profiles]),
-      group('registration', 'Registration', [flag('open', 'Accept registrations'), field('deadlineText', 'Closing date or time'),
+      group('registration', 'Registration', [flag('open', 'Accept registrations'), url('url', 'External registration link (organiser form)'), field('deadlineText', 'Closing date or time'),
         number('seats', 'Seats'), number('spotsLeft', 'Seats remaining'), flag('full', 'Fully booked'), text('note', 'Registration note')]),
       flag('live', 'Show current registration status'), flag('cancelled', 'Event cancelled'),
+      rows('links', 'Official links', [required('label', 'Link text'), { ...path('href', 'Destination'), required: true }, field('icon', 'Icon name')]),
       lines('highlights', 'Highlights'), rows('feedback', 'Participant feedback', [name, field('detail', 'Affiliation'), text('quote', 'Quote')]),
       rows('faqs', 'Event questions', [required('q', 'Question'), text('a', 'Answer')]),
       relation('milestone', 'Journey milestone', 'milestones'), lines('tags', 'Search tags')

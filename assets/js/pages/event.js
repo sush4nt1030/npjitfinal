@@ -14,7 +14,9 @@
   var st = N.eventStatus(e);
   var open = N.regOpen(e);
   var start = N.parseDate(e.start);
-  var regUrl = U('events/register.html?event=' + encodeURIComponent(e.id));
+  var regAttrs = N.regLinkAttrs(e);
+  var extraLinks = (e.links || []).filter(function (l) { return l && l.label && l.href; });
+  function linkAttrs(h) { return /^https?:\/\//i.test(h) ? 'href="' + E(h) + '" target="_blank" rel="noopener noreferrer"' : 'href="' + U(h) + '"'; }
 
   var photos = [];
   if (N.gallery) {
@@ -28,7 +30,7 @@
   /* ---------- Hero ---------- */
   var heroActions = [];
   if (e.cancelled) heroActions.push('<span class="pill pill--closed">This event has been cancelled</span>');
-  if (open) heroActions.push('<a class="btn btn--primary btn--lg" href="' + regUrl + '">' + I('ticket') + 'Register now</a>');
+  if (open) heroActions.push('<a class="btn btn--primary btn--lg" ' + regAttrs + '>' + I('ticket') + 'Register now</a>');
   if (e.website && e.website.href) heroActions.push('<a class="btn btn--' + (open ? 'secondary' : 'primary') + '" href="' + E(e.website.href) + '" target="_blank" rel="noopener noreferrer">' + I('globe') + 'Official website</a>');
   heroActions.push('<button class="btn btn--ghost" type="button" data-share>' + I('share') + 'Share</button>');
   var hasAgenda = (e.agenda || []).length > 0;
@@ -117,7 +119,8 @@
       (e.registration.deadlineText ? '<div class="reg-state__row"><span class="muted">Closes</span><span>' + F(e.registration.deadlineText) + '</span></div>' : '') +
       (seats ? '<div class="reg-state__row"><span class="muted">Seats</span><span>' + E(seats) + '</span></div>' : '') +
       (e.registration.note ? '<p class="muted" style="font-size:.85rem">' + F(e.registration.note) + '</p>' : '') + '</div>' +
-      '<a class="btn btn--primary btn--block btn--lg" href="' + regUrl + '">' + I('ticket') + 'Register now</a>';
+      '<a class="btn btn--primary btn--block btn--lg" ' + regAttrs + '>' + I('ticket') + 'Register now</a>' +
+      (N.regExternal(e) ? '<p class="muted" style="font-size:.82rem;margin-top:8px">Registration is handled by the organiser on their official website.</p>' : '');
   } else if (isPast) {
     reg = '<div class="reg-state"><div class="reg-state__row"><strong>Registration</strong><span class="pill pill--closed">Closed</span></div><p class="muted" style="font-size:.88rem">This event is part of the NISC archive. Join the community to hear about the next one.</p></div>' +
       '<a class="btn btn--secondary btn--block" href="' + U('join.html') + '">' + I('user-plus') + 'Join NISC</a>';
@@ -132,7 +135,8 @@
   var aside = '<div class="side-card"><h2>Event details</h2>' + countdown +
     '<dl class="dl-grid"><dt>Status</dt><dd>' + E(N.STATUS_LABELS[st]) + '</dd><dt>Date</dt><dd>' + F(N.eventDate(e)) + '</dd><dt>Time</dt><dd>' + F(N.eventTime(e)) + '</dd>' +
     '<dt>Venue</dt><dd>' + V(e.venue, 'N/A') + (e.venueMapUrl ? ' <a href="' + E(e.venueMapUrl) + '">Map ↗</a>' : '') + '</dd><dt>Organizer</dt><dd>' + F(e.organizer) + '</dd><dt>Type</dt><dd>' + E(N.TYPE_LABELS[e.type] || 'Event') + '</dd>' +
-    (e.website && e.website.href ? '<dt>Website</dt><dd><a href="' + E(e.website.href) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a></dd>' : '') + '</dl>' + reg + '</div>';
+    (e.website && e.website.href ? '<dt>Website</dt><dd><a href="' + E(e.website.href) + '" target="_blank" rel="noopener noreferrer">Official site ↗</a></dd>' : '') + '</dl>' + reg +
+    (extraLinks.length ? '<div class="event-links"><h4>Official links</h4>' + extraLinks.map(function (l) { return '<a class="btn btn--secondary btn--block" ' + linkAttrs(l.href) + '>' + I(l.icon || 'external') + F(l.label) + '</a>'; }).join('') + '</div>' : '') + '</div>';
   if (milestone) {
     aside += '<div class="side-card side-card--plain"><span class="eyebrow">Part of our journey</span><h3>' + F(milestone.title) + '</h3><p class="text-2" style="font-size:.93rem">' + F(milestone.summary) + '</p><a class="link-arrow" href="' + U('discover/milestone.html?id=' + milestone.id) + '">Read the milestone story ' + I('arrow-right') + '</a></div>';
   }

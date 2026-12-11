@@ -4,7 +4,7 @@
     "id": "hackfest-2026-provincial-hackathon-banke",
     "type": "competition",
     "label": "HackFest 2026",
-    "summary": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team hackathon for +2 and bachelor’s students at Lumbini Technological University, Nepalgunj, on 24–26 December 2026. Nepalgunj IT Students Community (NISC) is the official Community Partner.",
+    "summary": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team hackathon for +2 and bachelor’s students at Lumbini Technological University, Nepalgunj, on 24–26 December 2026, with a School Project Showcase. Registration is open. Nepalgunj IT Students Community (NISC) is the official Community Partner.",
     "topic": "Student innovation, teamwork, and technology prototyping",
     "start": "2026-12-24T00:00:00+05:45",
     "end": "2026-12-26T23:59:00+05:45",
@@ -28,8 +28,10 @@
       "Teams can build in one of six tracks: AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech, and HealthTech.",
       "## NISC is the official Community Partner",
       "Nepalgunj IT Students Community (NISC) is the official Community Partner of HackFest 2026. NISC helps spread the word, connects students and colleges in Nepalgunj with the hackathon, and supports members who want to form teams and take part.",
-      "## How to take part",
-      "Registration, team rules, prizes and the full schedule are published by the organiser on the official HackFest 2026 website, hackfest.cyberiumtech.com.np. NISC members looking for teammates can ask in the NISC community groups."
+      "## Registration is open",
+      "Registration for HackFest 2026 is now open on the official website: hackfest.cyberiumtech.com.np/register. Team size, fees (if any), rules and prizes are published by the organiser there. NISC members looking for teammates can ask in the NISC community groups.",
+      "## School Project Showcase",
+      "HackFest 2026 also features a School Project Showcase, now live at hackfest.cyberiumtech.com.np/showcase. It gives school students a stage to present their own technology projects alongside the hackathon. Details and how to take part are on the showcase page."
     ],
     "purpose": "HackFest 2026 – Provincial Hackathon Banke is a 36-hour team competition organised by Cyberium Technologies Pvt. Ltd. It brings +2 and bachelor’s students together at Lumbini Technological University in Nepalgunj to tackle real-world problems, build a prototype and present a working demo. NISC supports it as the official Community Partner.",
     "audience": [
@@ -48,22 +50,25 @@
     "agenda": [],
     "speakers": [],
     "registration": {
-      "open": false,
+      "open": true,
+      "url": "https://hackfest.cyberiumtech.com.np/register",
       "deadlineText": "",
       "seats": null,
       "spotsLeft": null,
       "full": false,
-      "note": ""
+      "note": "Registration is open now on the official HackFest 2026 website. Team size, fees (if any) and rules are listed there."
     },
     "live": false,
     "cancelled": false,
     "highlights": [
+      "Registration is open now",
       "36-hour team hackathon",
       "Six tracks: AI & ML, Web3 & Blockchain, Cybersecurity, FinTech, EdTech, HealthTech",
       "Open to +2 and bachelor’s students",
       "Real-world challenges and working demos",
       "Organised by Cyberium Technologies Pvt. Ltd.",
-      "NISC is the official Community Partner"
+      "NISC is the official Community Partner",
+      "School Project Showcase for school students"
     ],
     "feedback": [],
     "faqs": [
@@ -77,7 +82,11 @@
       },
       {
         "q": "How do I register?",
-        "a": "Registration, team size, fees (if any), prizes and rules are published on the official website, hackfest.cyberiumtech.com.np. Always follow the organiser’s official details."
+        "a": "Registration is open on the official website: hackfest.cyberiumtech.com.np/register. Team size, fees (if any), prizes and rules are listed there. Always follow the organiser’s official details."
+      },
+      {
+        "q": "What is the School Project Showcase?",
+        "a": "A showcase where school students can present their own technology projects as part of HackFest 2026. It is live at hackfest.cyberiumtech.com.np/showcase, where you’ll find the details and how to take part."
       },
       {
         "q": "Is HackFest a NISC event?",
@@ -99,7 +108,28 @@
       "Lumbini Technological University",
       "Nepalgunj",
       "Banke",
-      "student innovation"
+      "student innovation",
+      "registration open",
+      "School Project Showcase",
+      "showcase",
+      "school students"
+    ],
+    "links": [
+      {
+        "label": "Register for HackFest 2026",
+        "href": "https://hackfest.cyberiumtech.com.np/register",
+        "icon": "ticket"
+      },
+      {
+        "label": "School Project Showcase",
+        "href": "https://hackfest.cyberiumtech.com.np/showcase",
+        "icon": "trophy"
+      },
+      {
+        "label": "Official HackFest website",
+        "href": "https://hackfest.cyberiumtech.com.np/",
+        "icon": "globe"
+      }
     ]
   },
   {
