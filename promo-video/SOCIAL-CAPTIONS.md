@@ -70,3 +70,64 @@ hackfest.cyberiumtech.com.np/register
 नेपालगन्जमा पहिलो पटक! 🔥 HackFest 2026, 36-hour hackathon · 24–26 Dec · LTU Nepalgunj
 Registration open 👉 hackfest.cyberiumtech.com.np/register
 NISC = Official Community Partner 💙 #HackFest2026
+
+---
+
+# English versions
+
+## Facebook (English)
+
+🚀 For the first time in Nepalgunj, a hackathon like this is happening!
+
+We're proud to announce that Nepalgunj IT Students Community (NISC) is the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, organised by @Cyberium Technologies.
+
+⏱️ 36 hours of non-stop building
+📅 24–26 December 2026
+📍 Lumbini Technological University, Nepalgunj, Banke
+🎓 Open to +2 and Bachelor's students (team event)
+
+🧠 Six tracks:
+AI & Machine Learning · Web3 & Blockchain · Cybersecurity · FinTech · EdTech · HealthTech
+
+💡 Pick a real-world problem, build a working prototype, and present a live demo.
+
+🏫 The School Project Showcase is also live for school students:
+👉 hackfest.cyberiumtech.com.np/showcase
+
+✅ Registration is now open. Register here:
+🔗 https://hackfest.cyberiumtech.com.np/register
+
+Don't have a team yet? Reach out in the NISC community, and let's build one together. 🤝
+
+Event details: https://www.nepalgunjitcommunity.com/events/event.html?id=hackfest-2026-provincial-hackathon-banke
+
+Let's build together! 💙
+
+#HackFest2026 #NISC #NepalgunjITStudentsCommunity #Hackathon #Nepalgunj #Banke #LumbiniProvince #CyberiumTechnologies #StudentInnovation #TechNepal #AI #Web3 #Cybersecurity #FinTech #EdTech #HealthTech
+
+## Instagram (English)
+
+For the first time in Nepalgunj, a hackathon like this is happening! 🔥🚀
+
+NISC is proud to be the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, organised by @cyberium 💙
+
+⏱️ 36 hours, non-stop
+📅 24–26 December 2026
+📍 Lumbini Technological University, Nepalgunj
+🎓 +2 and Bachelor's students, in teams
+🧠 AI/ML · Web3 · Cybersecurity · FinTech · EdTech · HealthTech
+🏫 The School Project Showcase is live too!
+
+✅ Registration is open. Link in bio 🔗
+hackfest.cyberiumtech.com.np/register
+
+Form your team, get ready, and let's build together! 🤝
+
+#HackFest2026 #NISC #Hackathon #Nepalgunj #Banke #CyberiumTechnologies #StudentInnovation #TechNepal #Coding #NepalTech #Reels
+
+## Story / WhatsApp Status (English)
+
+🔥 A first for Nepalgunj: HackFest 2026!
+36-hour hackathon · 24–26 Dec · Lumbini Technological University, Nepalgunj
+Registration open 👉 hackfest.cyberiumtech.com.np/register
+NISC is the official Community Partner 💙 #HackFest2026
