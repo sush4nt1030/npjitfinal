@@ -167,7 +167,7 @@ mix = np.tanh(mix * 1.1) * .9
 sf.write('music.wav', mix.astype(np.float32), SR)
 
 # ---------- voice track ----------
-STARTS = [0.5, 5.3, 10.3, 12.8, 18.8, 23.8, 29.8, 33.8, 38.8, 43.3, 47.8]
+STARTS = [0.3, 5.15, 10.15, 12.65, 18.65, 23.65, 29.65, 33.15, 38.65, 43.15, 47.65]
 voice = np.zeros(N)
 for i, st in enumerate(STARTS):
     a, vsr = sf.read(f'vo_en/l{i:02d}.wav', dtype='float32')

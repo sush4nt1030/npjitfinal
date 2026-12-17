@@ -5,25 +5,23 @@ from piper import PiperVoice, SynthesisConfig
 M=sys.argv[1]
 D=f'vits-piper-{M}'  # Piper model from the sherpa-onnx tts-models release
 voice=PiperVoice.load(f'{D}/{M}.onnx'); SR=voice.config.sample_rate
-STARTS=[0.5,5.3,10.3,12.8,18.8,23.8,29.8,33.8,38.8,43.3,47.8,53.6]
-LINES=[
- 'A small room in Nepalgunj. One student. One big idea.',
- 'But one question remained. Where do I build it? Who will see it?',
- 'Now, the answer is here!',
- 'HackFest twenty twenty-six. The Provincial Hackathon, Banke. For the first time, right here in Nepalgunj!',
- 'Thirty-six hours, non-stop. Build your team, and start creating.',
- 'A.I., Web three, Cybersecurity, FinTech, EdTech, HealthTech. The choice is yours.',
- 'From idea, to prototype. From prototype, to live demo!',
- 'December twenty-four to twenty-six. Lumbini Technological University, Nepalgunj.',
- 'School students? The School Project Showcase is live too!',
- 'Registration is open. Now, it is your turn!',
- 'NISC, proud Community Partner of HackFest. Let us build together!',
-]
+STARTS=[0.3,5.15,10.15,12.65,18.65,23.65,29.65,33.15,38.65,43.15,47.65,53.7]
+LINES=['Late at night, in a small room in Nepalgunj, one student has one big idea.',
+ 'But there was always one big question: where do I build it, and who will ever see it?',
+ 'Now, finally, the answer is here!',
+ 'This is HackFest twenty twenty-six, the Provincial Hackathon in Banke, happening for the first time in Nepalgunj!',
+ 'For thirty-six hours, non-stop, you build a team with your friends, and start creating.',
+ 'Pick your track: A.I., Web three, Cybersecurity, FinTech, EdTech or HealthTech. Your choice.',
+ 'Turn your idea into a prototype, then into a live demo.',
+ 'December twenty-four to twenty-six, at Lumbini Technological University, Nepalgunj.',
+ 'And if you are a school student, the School Project Showcase is already live.',
+ 'Registration is now open, so do not wait. Now, it is your turn!',
+ 'NISC is proud to be the official Community Partner of HackFest. Let us build it together!']
 def trim(a,thr=0.01):
     i=np.where(np.abs(a)>thr)[0]; return a[max(0,i[0]-200):i[-1]+600]
 rep=[]
 for k,t in enumerate(LINES):
-    slot=STARTS[k+1]-STARTS[k]-0.25; sp=1.05
+    slot=STARTS[k+1]-STARTS[k]-0.2; sp=1.05
     for _ in range(6):
         buf=io.BytesIO()
         with wave.open(buf,'wb') as w:
