@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts-local.css">
+<style>
+:root{--cream:#F4F1E8;--ink:#111;--y:#FFD60A;--b:#2B59FF;--p:#FF4FA3;--g:#2EE59D;--night:#14162B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--cream)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.abs{position:absolute}
+.dots{background-color:var(--cream);background-image:radial-gradient(#11111122 3px,transparent 3.5px);background-size:36px 36px}
+.px{font-family:'Silkscreen',monospace;letter-spacing:2px}
+.big{font-family:'Archivo Black',sans-serif;line-height:.92;letter-spacing:-2px}
+.gro{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.box{border:8px solid var(--ink);box-shadow:16px 16px 0 var(--ink);background:#fff}
+.chip{display:inline-block;border:6px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:10px 26px;font-family:'Silkscreen';font-size:40px;font-weight:700;background:#fff;white-space:nowrap}
+.center{left:0;right:0;text-align:center}
+svg.pix{shape-rendering:crispEdges;display:block}
+/* subtitle */
+#sub{position:absolute;left:60px;right:60px;top:1500px;text-align:center;z-index:50}
+#sub span{display:inline-block;background:var(--ink);color:#fff;font-family:'Mukta';font-weight:800;font-size:50px;line-height:1.25;padding:10px 28px 14px;border-radius:4px;box-shadow:8px 8px 0 var(--y)}
+#bar{position:absolute;top:44px;left:40px;right:40px;height:12px;display:flex;gap:8px;z-index:60}
+#bar i{flex:1;background:#ffffff55;border:2px solid #111;position:relative;overflow:hidden}
+#bar i b{position:absolute;left:0;top:0;bottom:0;background:#111}
+#wipe{position:absolute;left:-600px;top:-400px;width:2400px;height:2800px;z-index:80;display:none}
+#wipe div{position:absolute;top:0;bottom:0;width:100%}
+#brand{position:absolute;top:84px;left:40px;z-index:55;display:flex;align-items:center;gap:14px;background:#fff;border:5px solid #111;box-shadow:6px 6px 0 #111;padding:8px 18px 8px 10px}
+#brand img{height:54px}
+#brand span{font-family:'Silkscreen';font-weight:700;font-size:26px;line-height:1.05}
+</style></head>
+<body><div id="stage">
+
+<!-- S1 night room -->
+<div class="scene" id="s1" style="background:var(--night)">
+  <div class="abs" id="s1stars" style="inset:0"></div>
+  <div class="abs" id="s1win" style="left:90px;top:300px;width:300px;height:330px;border:10px solid #000;background:#20264a;box-shadow:12px 12px 0 #000">
+    <div class="abs" style="left:140px;top:0;width:10px;height:100%;background:#000"></div>
+    <div class="abs" style="left:0;top:150px;width:100%;height:10px;background:#000"></div>
+    <div class="abs" id="moon" style="left:160px;top:30px;width:110px;height:110px;border-radius:50%;background:#FFF3B0;box-shadow:0 0 60px #FFF3B088"></div>
+  </div>
+  <div class="abs chip" id="s1chip" style="left:600px;top:140px;background:var(--y);font-size:36px">NEPALGUNJ</div>
+  <div class="abs chip" id="s1chip2" style="left:650px;top:236px;font-size:34px;background:#fff">LATE NIGHT ✦</div>
+  <div class="abs" id="glow" style="left:190px;top:820px;width:700px;height:500px;border-radius:50%;background:radial-gradient(#6fa0ff88,transparent 65%)"></div>
+  <div class="abs" id="student" style="left:252px;top:640px"></div>
+  <div class="abs" id="bulbwrap" style="left:450px;top:430px;width:180px;height:220px">
+    <div class="abs" id="rays" style="left:-150px;top:-140px;width:480px;height:480px"></div>
+    <div class="abs" id="bulb" style="left:10px;top:0"></div>
+  </div>
+  <div class="abs center big" id="s1t1" style="top:1230px;font-size:118px;color:#fff">ONE STUDENT.</div>
+  <div class="abs center big" id="s1t2" style="top:1355px;font-size:118px;color:var(--y)">ONE BIG IDEA.</div>
+</div>
+
+<!-- S2 question -->
+<div class="scene" id="s2" style="background:var(--b);background-image:radial-gradient(#ffffff22 3px,transparent 3.5px);background-size:36px 36px">
+  <div class="abs" id="qs" style="inset:0"></div>
+  <div class="abs big" id="bigq" style="left:290px;top:240px;font-size:760px;color:var(--y);-webkit-text-stroke:14px #111;text-shadow:26px 26px 0 #111;line-height:1">?</div>
+  <div class="abs box big" id="q1" style="left:70px;top:1060px;padding:24px 34px;font-size:86px;background:#fff">WHERE DO I<br>BUILD IT?</div>
+  <div class="abs box big" id="q2" style="left:330px;top:1290px;padding:20px 34px;font-size:80px;background:var(--p);color:#fff">WHO SEES IT?</div>
+</div>
+
+<!-- S3 answer burst -->
+<div class="scene" id="s3" style="background:var(--y)">
+  <div class="abs" id="burst" style="left:-660px;top:-300px;width:2400px;height:2400px;background:repeating-conic-gradient(#ffb800 0 9deg,var(--y) 9deg 18deg)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(#11111133 4px,transparent 4.5px);background-size:30px 30px;mask-image:radial-gradient(circle at 50% 50%,transparent 30%,#000 80%);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 30%,#000 80%)"></div>
+  <div class="abs center big" id="s3a" style="top:600px;font-size:170px;color:#fff;-webkit-text-stroke:10px #111;text-shadow:16px 16px 0 #111">THE<br>ANSWER</div>
+  <div class="abs center" id="s3b" style="top:1000px"><span class="big box" style="display:inline-block;padding:20px 40px;font-size:150px;background:var(--b);color:#fff;transform:rotate(-4deg)">IS HERE.</span></div>
+</div>
+
+<!-- S4 logo -->
+<div class="scene dots" id="s4">
+  <div class="abs box" id="logoCard" style="left:60px;top:300px;width:960px;height:360px;display:flex;align-items:center;justify-content:center;background:var(--y)">
+    <img src="hackfest-logo.png" style="width:860px">
+  </div>
+  <div class="abs center" id="s4pill" style="top:760px"><span class="chip" style="font-size:44px;background:#fff">PROVINCIAL HACKATHON</span></div>
+  <div class="abs center big" id="s4banke" style="top:880px;font-size:270px;color:var(--b);-webkit-text-stroke:10px #111;text-shadow:18px 18px 0 #111">BANKE</div>
+  <div class="abs" id="sticker" style="left:520px;top:1120px;width:480px;height:330px">
+    <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none"><polygon points="50,0 61,14 79,6 79,24 98,28 87,44 100,58 82,66 86,85 67,82 58,100 46,86 30,98 25,80 6,80 12,62 0,46 15,36 9,17 28,18 36,2" fill="#FF4FA3" stroke="#111" stroke-width="2.4"/></svg>
+    <div class="abs big" style="inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;color:#fff;-webkit-text-stroke:2px #111;line-height:1">FIRST TIME<br>IN NEPALGUNJ!</div>
+  </div>
+  <div class="abs" id="s4org" style="left:70px;top:1180px"><span class="chip" style="font-size:28px;background:#fff">BY CYBERIUM<br>TECHNOLOGIES</span></div>
+</div>
+
+<!-- S5 36 hours + team -->
+<div class="scene dots" id="s5">
+  <div class="abs box" id="clockCard" style="left:90px;top:240px;width:900px;height:640px;background:var(--ink);box-shadow:16px 16px 0 var(--g)">
+    <div class="abs big" id="count" style="left:0;right:0;top:40px;text-align:center;font-size:440px;color:var(--g);letter-spacing:-10px">36</div>
+    <div class="abs px center" style="top:520px;font-size:50px;color:#fff;font-weight:700">HOURS · NON-STOP</div>
+  </div>
+  <div class="abs" id="team" style="left:0;right:0;top:950px;height:260px"></div>
+  <div class="abs px center" id="s5open" style="top:1250px;font-size:34px;font-weight:700">OPEN TO</div>
+  <div class="abs center" id="s5chips" style="top:1305px"><span class="chip" id="c2" style="background:var(--y);font-size:40px">+2 STUDENTS</span>&nbsp;&nbsp;&nbsp;<span class="chip" id="cb" style="background:var(--g);font-size:40px">BACHELOR'S</span></div>
+</div>
+
+<!-- S6 tracks -->
+<div class="scene dots" id="s6">
+  <div class="abs center" id="s6h" style="top:220px"><span class="big" style="display:inline-block;background:var(--ink);color:var(--y);font-size:84px;padding:18px 36px;transform:rotate(-2deg)">PICK YOUR TRACK</span></div>
+  <div class="abs" id="tracks" style="left:60px;top:430px;width:960px;height:960px"></div>
+  <div class="abs" id="choice" style="left:470px;top:1260px"><span class="chip big" style="font-family:'Archivo Black';font-size:60px;background:var(--p);color:#fff;letter-spacing:0">YOUR CHOICE.</span></div>
+</div>
+
+<!-- S7 idea -> demo -->
+<div class="scene" id="s7" style="background:var(--b);background-image:radial-gradient(#ffffff22 3px,transparent 3.5px);background-size:36px 36px">
+  <div class="abs px" style="left:30px;top:345px;font-size:40px;color:#fff;font-weight:700">0H</div>
+  <div class="abs px" style="left:20px;top:1300px;font-size:40px;color:#fff;font-weight:700">36H</div>
+  <div class="abs" style="left:196px;top:330px;width:24px;height:1010px;background:#0d1a66;border:5px solid #111"></div>
+  <div class="abs" id="line" style="left:196px;top:330px;width:24px;height:0;background:var(--y);border:5px solid #111"></div>
+  <div class="abs" id="steps" style="inset:0"></div>
+  <div class="abs" id="runner" style="left:120px;top:300px"></div>
+</div>
+
+<!-- S8 ticket -->
+<div class="scene dots" id="s8">
+  <div class="abs" id="ticket" style="left:90px;top:250px;width:900px;height:1150px">
+    <div class="abs box" style="inset:0;background:#fff"></div>
+    <div class="abs" style="left:0;right:0;top:0;height:200px;background:var(--p);border:8px solid #111;border-bottom-width:8px"></div>
+    <div class="abs px" style="left:50px;top:52px;font-size:46px;color:#fff;font-weight:700;-webkit-text-stroke:1px #111">ADMIT ONE · YOU</div>
+    <div class="abs px" style="left:50px;top:118px;font-size:30px;color:#111;font-weight:700">HACKFEST 2026 · 36H HACKATHON</div>
+    <div class="abs big" id="tdate" style="left:50px;top:260px;font-size:200px">DEC<br>24–26</div>
+    <div class="abs big" style="left:560px;top:290px;font-size:110px;color:var(--b);transform:rotate(90deg);transform-origin:left top;left:830px">2026</div>
+    <div class="abs" style="left:40px;right:40px;top:690px;border-top:8px dashed #111"></div>
+    <div class="abs px" style="left:50px;top:730px;font-size:30px;font-weight:700">VENUE</div>
+    <div class="abs big" id="tvenue" style="left:50px;top:780px;font-size:74px;line-height:1">LUMBINI<br>TECHNOLOGICAL<br>UNIVERSITY</div>
+    <div class="abs gro" style="left:50px;top:1035px;font-size:46px">Nepalgunj, Banke</div>
+    <div class="abs" id="barcode" style="left:610px;top:1010px;width:240px;height:90px"></div>
+    <div class="abs" id="pin" style="left:740px;top:760px"></div>
+  </div>
+</div>
+
+<!-- S9 showcase -->
+<div class="scene" id="s9" style="background:var(--y);background-image:radial-gradient(#11111122 3px,transparent 3.5px);background-size:36px 36px">
+  <div class="abs center big" id="s9q" style="top:220px;font-size:118px">SCHOOL<br>STUDENTS?</div>
+  <div class="abs box" id="browser" style="left:70px;top:560px;width:940px;height:800px;background:#fff">
+    <div class="abs" style="left:0;right:0;top:0;height:110px;background:#eee;border-bottom:8px solid #111">
+      <div class="abs" style="left:30px;top:34px;width:34px;height:34px;border-radius:50%;background:#FF5F57;border:4px solid #111"></div>
+      <div class="abs" style="left:80px;top:34px;width:34px;height:34px;border-radius:50%;background:#FFBD2E;border:4px solid #111"></div>
+      <div class="abs" style="left:130px;top:34px;width:34px;height:34px;border-radius:50%;background:#28C840;border:4px solid #111"></div>
+      <div class="abs gro" id="url9" style="left:190px;top:22px;right:24px;height:60px;border:4px solid #111;background:#fff;font-size:30px;line-height:52px;padding-left:16px;white-space:nowrap;overflow:hidden"></div>
+    </div>
+    <div class="abs" id="live" style="left:50px;top:160px"><span class="chip" style="background:#FF3B30;color:#fff;font-size:40px"><i id="dot" style="display:inline-block;width:26px;height:26px;border-radius:50%;background:#fff;margin-right:14px;vertical-align:-2px"></i>LIVE NOW</span></div>
+    <div class="abs big" id="sc1" style="left:50px;top:300px;font-size:120px">SCHOOL<br>PROJECT<br><span style="color:var(--b)">SHOWCASE</span></div>
+    <div class="abs gro" id="sc2" style="left:50px;top:680px;font-size:40px;font-weight:500">Show what your school team built.</div>
+  </div>
+</div>
+
+<!-- S10 register game screen -->
+<div class="scene" id="s10" style="background:var(--night)">
+  <div class="abs" style="inset:0;background:repeating-linear-gradient(#ffffff08 0 4px,transparent 4px 8px)"></div>
+  <div class="abs center px" id="press" style="top:330px;font-size:84px;color:#fff;font-weight:700">PRESS START</div>
+  <div class="abs" id="btn" style="left:140px;top:560px;width:800px;height:220px">
+    <div class="abs" style="left:0;top:20px;right:0;bottom:-20px;background:#0f7a4e;border:10px solid #000"></div>
+    <div class="abs big" id="btnTop" style="left:0;top:0;right:0;bottom:0;background:var(--g);border:10px solid #000;display:flex;align-items:center;justify-content:center;font-size:96px;color:#111">REGISTER ▶</div>
+  </div>
+  <div class="abs" id="cursor" style="left:900px;top:1100px"></div>
+  <div class="abs" id="stamp" style="left:110px;top:900px;transform:rotate(-8deg)"><span class="big" style="display:inline-block;border:12px solid var(--p);color:var(--p);font-size:104px;padding:14px 30px;background:#14162Bcc">REGISTRATION<br>OPEN</span></div>
+  <div class="abs center gro" id="url10" style="top:1235px;font-size:40px;color:#fff;white-space:nowrap"></div>
+  <div class="abs center big" id="turn" style="top:1305px;font-size:150px;color:var(--y);text-shadow:12px 12px 0 #000">YOUR TURN.</div>
+</div>
+
+<!-- S11 end card -->
+<div class="scene dots" id="s11">
+  <div class="abs" id="confetti" style="inset:0"></div>
+  <div class="abs box" id="e1" style="left:90px;top:200px;width:900px;height:300px;display:flex;align-items:center;justify-content:center;background:var(--y)"><img src="hackfest-logo.png" style="width:780px"></div>
+  <div class="abs center px" id="e2" style="top:540px;font-size:24px;letter-spacing:0;font-weight:700">ORGANISED BY CYBERIUM TECHNOLOGIES PVT. LTD.</div>
+  <div class="abs center big" id="ex" style="top:600px;font-size:120px">×</div>
+  <div class="abs box" id="e3" style="left:190px;top:740px;width:700px;height:400px;display:flex;align-items:center;justify-content:center;background:#fff"><img src="nisc-logo.png" style="width:600px"></div>
+  <div class="abs center" id="e4" style="top:1175px"><span class="chip" style="background:var(--b);color:#fff;font-size:42px">OFFICIAL COMMUNITY PARTNER</span></div>
+  <div class="abs center big" id="e5" style="top:1290px;font-size:96px">LET'S BUILD<span style="color:var(--p)"> TOGETHER.</span></div>
+  <div class="abs center gro" id="e6" style="top:1650px;font-size:36px"><span style="background:#111;color:#fff;padding:8px 18px">Register: hackfest.cyberiumtech.com.np</span></div>
+  <div class="abs center gro" id="e7" style="top:1730px;font-size:34px;font-weight:500">nepalgunjitcommunity.com · #HackFest2026</div>
+</div>
+
+<div id="brand"><img src="nisc-logo.png"><span>COMMUNITY<br>PARTNER</span></div>
+<div id="sub"><span id="subt"></span></div>
+<div id="bar"></div>
+<div id="wipe"><div id="w1"></div><div id="w2"></div></div>
+</div>
+
+<script>
+// ---------- pixel art ----------
+const PAL={K:'#111',S:'#C98B5A',H:'#1b1b1b',T:'#2B59FF',W:'#fff',Y:'#FFD60A',G:'#4a4f5a',L:'#aab0bb',D:'#8B5A2B',R:'#B0413E',P:'#FF4FA3',B:'#2B59FF',N:'#2EE59D',O:'#FF8A00',Q:'#7B3FE4'};
+function pix(rows,sz,pal){const p=Object.assign({},PAL,pal||{});const w=rows[0].length,h=rows.length;let s=`<svg class="pix" width="${w*sz}" height="${h*sz}" viewBox="0 0 ${w} ${h}">`;
+ rows.forEach((r,y)=>{[...r].forEach((c,x)=>{if(c!=='.')s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${p[c]}"/>`})});return s+'</svg>'}
+const STUDENT=[
+".....HHHHHH.....",
+"....HHHHHHHH....",
+"....HSSSSSSH....",
+"....SSKSSKSS....",
+"....SSSSSSSS....",
+".....SSRRSS.....",
+"......SSSS......",
+"....TTTTTTTT....",
+"...TTTTTTTTTT...",
+"..TTLLLLLLLLTT..",
+"..TTLGGGGGGLTT..",
+"..SSLGGYYGGLSS..",
+"....LGGYYGGL....",
+"....LGGGGGGL....",
+"DDDDDDDDDDDDDDDD",
+".DD..........DD."];
+const BULB=["..YYYY..",".YYYYYY.","YYWYYYYY","YYWYYYYY","YYYYYYYY",".YYYYYY.","..YYYY..","..LLLL..","..GGGG..","...LL..."];
+const HEAD=["..HHHH..",".HHHHHH.",".HSSSSH.",".SKSSKS.",".SSSSSS.","..SRRS..","TTTTTTTT","TTTTTTTT"];
+const ICONS={
+ chip:["..K.K.K..",".KKKKKKK.","KKYYYYYKK",".KYKYKYK.","KKYYYYYKK",".KYKYKYK.","KKYYYYYKK",".KKKKKKK.","..K.K.K.."],
+ cube:["...KKK...",".KKBBBKK.","KBBBBBBBK","KKKBBBKKK","KWWKKKBBK","KWWWKBBBK","KWWWKBBBK",".KKWKBKK.","...KKK..."],
+ shield:["KKKKKKKKK","KNNNNNNNK","KNNNKNNNK","KNNKKKNNK","KNNNKNNNK",".KNNKNNK.",".KNNNNNK.","..KNNNK..","...KKK..."],
+ coin:["..KKKKK..",".KYYYYYK.","KYYKKKYYK","KYKYYYYYK","KYYKKKYYK","KYYYYYKYK","KYKKKKYYK",".KYYYYYK.","..KKKKK.."],
+ book:[".........","KKKK.KKKK","KWWWKWWWK","KWKKKKKWK","KWWWKWWWK","KWKKKKKWK","KWWWKWWWK","KKKKKKKKK","....K...."],
+ heart:[".KK...KK.","KPPK.KPPK","KPWPKPPPK","KPPPPPPPK",".KPPPPPK.","..KPPPK..","...KPK...","....K....","........."]};
+const CURSOR=["K.........","KK........","KWK.......","KWWK......","KWWWK.....","KWWWWK....","KWWWWWK...","KWWWWWWK..","KWWWWKKKK.","KWKWWK....","KK.KWWK...","K..KWWK...","....KWWK..","....KKK..."];
+const PIN=["..KKKK..",".KPPPPK.","KPPWWPPK","KPPWWPPK","KPPPPPPK",".KPPPPK.","..KPPK..","...KK..."];
+const $=id=>document.getElementById(id);
+$('student').innerHTML=pix(STUDENT,36);
+$('bulb').innerHTML=pix(BULB,20);
+$('cursor').innerHTML=pix(CURSOR,12);
+$('pin').innerHTML=pix(PIN,14);
+$('runner').innerHTML=pix(HEAD,13);
+// rays
+{let s='<svg width="480" height="480" viewBox="-240 -240 480 480">';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+=`<line x1="${Math.cos(a)*120}" y1="${Math.sin(a)*120}" x2="${Math.cos(a)*210}" y2="${Math.sin(a)*210}" stroke="#FFD60A" stroke-width="16" stroke-linecap="square"/>`}$('rays').innerHTML=s+'</svg>'}
+// stars
+{let s='';const r=mulberry(3);for(let i=0;i<40;i++){s+=`<div class="abs star" style="left:${r()*1080}px;top:${r()*1150}px;width:8px;height:8px;background:#fff"></div>`}$('s1stars').innerHTML=s}
+// question marks
+{let s='';const r=mulberry(9);for(let i=0;i<14;i++){s+=`<div class="abs big qm" style="left:${r()*980}px;top:${150+r()*1300}px;font-size:${60+r()*90}px;color:#fff;opacity:.55">?</div>`}$('qs').innerHTML=s}
+// team
+const TEAMC=[{H:'#1b1b1b',T:'#FF4FA3'},{H:'#5a3a1a',T:'#2EE59D'},{H:'#111',T:'#FFD60A',S:'#b97a4c'},{H:'#3b2a20',T:'#FF8A00',S:'#d9a06f'}];
+const ROLES=['CODE','DESIGN','DATA','PITCH'];
+$('team').innerHTML=TEAMC.map((c,i)=>`<div class="abs tm" style="left:${95+i*235}px;top:0;text-align:center;width:200px"><div style="display:inline-block;background:#fff;border:6px solid #111;box-shadow:8px 8px 0 #111;padding:14px">${pix(HEAD,18,c)}</div><div class="px" style="margin-top:16px;font-size:30px;font-weight:700">${ROLES[i]}</div></div>`).join('');
+// tracks
+const TRACKS=[['AI & ML','chip','#FFD60A'],['WEB3 &<br>BLOCKCHAIN','cube','#2B59FF'],['CYBER<br>SECURITY','shield','#2EE59D'],['FINTECH','coin','#FF8A00'],['EDTECH','book','#7B3FE4'],['HEALTHTECH','heart','#FF4FA3']];
+$('tracks').innerHTML=TRACKS.map((t,i)=>`<div class="abs trk box" style="left:${(i%2)*500}px;top:${Math.floor(i/2)*270}px;width:450px;height:230px;padding:0;overflow:visible"><div style="height:30px;background:${t[2]};border-bottom:6px solid #111"></div><div style="display:flex;align-items:center;gap:22px;padding:18px 22px"><div style="flex-shrink:0">${pix(ICONS[t[1]],12)}</div><div class="big" style="font-size:${t[0].includes('<br>')?38:(t[0].length>9?36:(t[0].length>7?44:54))}px;line-height:1;letter-spacing:-1px">${t[0]}</div></div></div>`).join('');
+// steps S7
+const STEPS=[['IDEA','Pick a problem.','#FFD60A'],['CODE','Write it. Break it. Fix it.','#2EE59D'],['BUILD','Turn it into a prototype.','#FF4FA3'],['DEMO','Show it live.','#fff']];
+$('steps').innerHTML=STEPS.map((s,i)=>`<div class="abs stp" style="left:170px;top:${330+i*320}px;width:840px;height:200px"><div class="abs nd" style="left:0;top:20px;width:76px;height:76px;background:#0d1a66;border:8px solid #111"></div><div class="abs box sc" style="left:130px;top:0;width:700px;padding:20px 30px;background:${s[2]}"><div class="big" style="font-size:96px">${s[0]}</div><div class="gro" style="font-size:36px;margin-top:6px">${s[1]}</div></div></div>`).join('');
+// barcode
+{let s='';const r=mulberry(5);let x=0;while(x<230){const w=2+Math.floor(r()*8);s+=`<div class="abs" style="left:${x}px;top:0;width:${w}px;height:90px;background:#111"></div>`;x+=w+3+Math.floor(r()*6)}$('barcode').innerHTML=s}
+// confetti
+{let s='';const r=mulberry(11);const cs=['#FFD60A','#2B59FF','#FF4FA3','#2EE59D','#111'];for(let i=0;i<60;i++){s+=`<div class="abs cf" data-x="${r()*1080}" data-v="${300+r()*500}" data-d="${r()*3}" data-r="${r()*360}" style="width:${14+r()*14}px;height:${14+r()*14}px;background:${cs[i%5]}"></div>`}$('confetti').innerHTML=s}
+// progress bar
+$('bar').innerHTML='<i><b></b></i>'.repeat(11);
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// ---------- easing ----------
+const cl=x=>Math.max(0,Math.min(1,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3);
+const ob=x=>{const c1=1.9,c3=c1+1;return x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const oel=x=>x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1;
+function T(el,o){el=typeof el==='string'?$(el):el;const x=o.x||0,y=o.y||0,s=o.s===undefined?1:o.s,r=o.r||0,sx=o.sx===undefined?s:o.sx,sy=o.sy===undefined?s:o.sy;
+ el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`;if(o.o!==undefined)el.style.opacity=o.o}
+function pop(el,t,t0,d=.45,extra={}){const k=P(t,t0,t0+d);T(el,Object.assign({s:ob(k),o:k>0?1:0},extra))}
+function slideUp(el,t,t0,d=.5,dist=120,extra={}){const k=P(t,t0,t0+d);T(el,Object.assign({y:(1-oc(k))*dist,o:cl(k*3)},extra))}
+function typeTxt(el,txt,t,t0,cps=26){const n=Math.floor(Math.max(0,t-t0)*cps);el=$(el);const s=txt.slice(0,n);el.textContent=s+(n<txt.length&&n>0&&Math.floor(t*6)%2?'▌':'')}
+
+// ---------- timeline ----------
+const CUTS=[0,5,10,12.5,18.5,23.5,29.5,33.5,38.5,43,47.5,54];
+const DUR=54;
+const SUBS=[
+ [0.5,4.7,'नेपालगन्जको एउटा सानो कोठा। एउटा विद्यार्थी, र एउटा ठूलो आइडिया।'],
+ [5.3,9.65,'तर प्रश्न एउटै थियो — यो आइडिया कहाँ बनाउने? कसलाई देखाउने?'],
+ [10.3,12.1,'अब, जवाफ आइसकेको छ!'],
+ [12.8,18.4,'ह्याकफेस्ट २०२६ — प्रोभिन्सियल ह्याकाथन बाँके। नेपालगन्जमै, पहिलो पटक!'],
+ [18.8,22.9,'३६ घण्टा, नन-स्टप। साथीहरूसँग टिम बनाउनुहोस्, र सुरु गर्नुहोस्।'],
+ [23.8,29.35,'एआई, वेब३, साइबर सेक्युरिटी, फिनटेक, एडटेक, हेल्थटेक — छनोट तपाईंको।'],
+ [29.8,32.8,'आइडियाबाट प्रोटोटाइप, प्रोटोटाइपबाट लाइभ डेमो!'],
+ [33.8,38.2,'डिसेम्बर २४–२६, लुम्बिनी प्राविधिक विश्वविद्यालय, नेपालगन्ज।'],
+ [38.8,42.5,'स्कुलका विद्यार्थी हुनुहुन्छ? स्कुल प्रोजेक्ट शोकेस पनि खुला छ!'],
+ [43.3,46.3,'रजिस्ट्रेसन खुला छ। अब, तपाईंको पालो!'],
+ [47.8,51.9,'निस्क, ह्याकफेस्टको कम्युनिटी पार्टनर। आउनुहोस्, सँगै बनाऔं!']];
+const WIPEC=[['#111','#FFD60A'],['#111','#FFD60A'],['#111','#2B59FF'],['#FF4FA3','#111'],['#2EE59D','#111'],['#FFD60A','#111'],['#FF4FA3','#111'],['#2B59FF','#111'],['#2EE59D','#111'],['#FFD60A','#111']];
+const scenes=[...document.querySelectorAll('.scene')];
+const SHAKES=[[12.5,.45,34],[11.0,.25,14],[45.2,.3,18],[45.6,.35,24],[2.9,.25,10]];
+
+function seek(t){
+ const si=Math.max(0,CUTS.findIndex((c,i)=>t>=c&&t<CUTS[i+1]));
+ scenes.forEach((s,i)=>s.style.display=i===si?'block':'none');
+ const lt=t; // absolute times used below
+ // shake
+ let sx=0,sy=0;SHAKES.forEach(([a,d,m])=>{const k=P(t,a,a+d);if(k>0&&k<1){const e=(1-k)*m;sx+=Math.sin(t*95)*e;sy+=Math.cos(t*77)*e}});
+ scenes[si].style.transform=`translate(${sx}px,${sy}px)`;
+ // wipes
+ const w=$('wipe');w.style.display='none';
+ CUTS.slice(1,-1).forEach((c,i)=>{const k=P(t,c-.28,c+.28);if(k>0&&k<1){w.style.display='block';const x=-2400+io(k)*4800;w.style.transform=`rotate(-14deg) translateX(${x}px)`;const cc=WIPEC[i%WIPEC.length];$('w1').style.cssText=`left:0;width:1300px;background:${cc[0]}`;$('w2').style.cssText=`left:1300px;width:900px;background:${cc[1]}`}});
+ // progress bar
+ [...$('bar').children].forEach((el,i)=>{el.firstChild.style.width=(cl((t-CUTS[i])/(CUTS[i+1]-CUTS[i]))*100)+'%'});
+ $('bar').style.opacity=si===0||si===9?0.6:1;
+ // brand chip
+ const bk=P(t,12.9,13.4); $('brand').style.opacity=(t>12.9&&t<47.3)?1:0; T('brand',{x:(1-oc(bk))*-400,o:(t>12.9&&t<47.3)?1:0});
+ // subtitles
+ const sb=SUBS.find(s=>t>=s[0]-.05&&t<s[1]+.25);
+ if(sb){$('subt').textContent=sb[2];const k=P(t,sb[0]-.05,sb[0]+.2);T('sub',{y:(1-oc(k))*30,o:k})}else T('sub',{o:0});
+ [s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11][si](t);
+}
+function s1(t){
+ document.querySelectorAll('.star').forEach((e,i)=>e.style.opacity=.3+.7*Math.abs(Math.sin(t*1.7+i)));
+ slideUp('s1win',t,.1,.6,80);
+ pop('s1chip',t,.4,.4,{r:-4}); pop('s1chip2',t,.7,.4,{r:3});
+ T('moon',{y:Math.sin(t)*4});
+ const sk=P(t,.2,.9); T('student',{y:(1-oc(sk))*500+Math.sin(t*3)*3});
+ $('glow').style.opacity=.6+.25*Math.sin(t*13)*Math.sin(t*5)+ (t>2.9?.3:0);
+ const bk=P(t,2.85,3.35); T('bulb',{s:ob(bk),y:Math.sin(t*4)*6});
+ T('rays',{s:oc(P(t,2.95,3.4)),r:t*25,o:t>2.95?1:0});
+ slideUp('s1t1',t,1.0,.45,100);
+ const k2=P(t,3.0,3.45); T('s1t2',{s:ob(k2),o:k2>0?1:0});
+}
+function s2(t){
+ const k=P(t,5.05,5.6); T('bigq',{s:oel(k),r:Math.sin(t*2.2)*8,o:k>0?1:0});
+ document.querySelectorAll('.qm').forEach((e,i)=>{T(e,{y:-((t-5)*40*(1+i%3))%300,r:Math.sin(t+i)*20,o:P(t,5.2+i*.08,5.6+i*.08)*.55})});
+ pop('q1',t,5.6,.45,{r:-3}); pop('q2',t,7.4,.45,{r:4});
+}
+function s3(t){
+ T('burst',{r:(t-10)*30,s:1+.1*Math.sin(t*4)});
+ const a=P(t,10.25,10.6); T('s3a',{s:1+(1-oc(a))*2.5,o:a>0?1:0,r:-3});
+ const b=P(t,10.95,11.3); T('s3b',{s:1+(1-oc(b))*3,o:b>0?1:0});
+ if(t>12.0){const z=P(t,12.0,12.5);T('s3a',{s:1+z*z*3,o:1-z,r:-3});T('s3b',{s:1+z*z*3,o:1-z})}
+}
+function s4(t){
+ const k=P(t,12.5,12.8); T('logoCard',{s:3-2*oc(k),r:(1-k)*-8+(-2),o:k>0?1:0});
+ T('logoCard',{s:k<1?3-2*oc(k):1+.015*Math.sin(t*5),r:k<1?(1-k)*-8-2:-2,o:1});
+ pop('s4pill',t,13.6,.4);
+ const b=P(t,14.0,14.5); T('s4banke',{sy:ob(b),sx:1,o:b>0?1:0});
+ const s=P(t,15.9,16.4); T('sticker',{s:ob(s)*(1+.05*Math.sin(t*7)),r:-10+Math.sin(t*2)*6,o:s>0?1:0});
+ pop('s4org',t,16.8,.4,{r:-3});
+}
+function s5(t){
+ slideUp('clockCard',t,18.5,.45,200);
+ const n=Math.round(36*oc(P(t,18.8,20.4))); $('count').textContent=String(n).padStart(2,'0');
+ const pulse=t>20.4?1+.04*Math.sin((t-20.4)*12)*Math.exp(-(t-20.4)*2):1; T('count',{s:pulse});
+ document.querySelectorAll('.tm').forEach((e,i)=>{const k=P(t,20.6+i*.2,21.1+i*.2);T(e,{x:(1-oc(k))*(i<2?-700:700),y:-Math.abs(Math.sin(k*Math.PI))*60,o:k>0?1:0})});
+ slideUp('s5open',t,21.9,.35,40);
+ pop('c2',t,22.1,.4,{r:-3}); pop('cb',t,22.4,.4,{r:2});
+}
+const TRT=[23.9,24.5,25.3,26.2,26.8,27.5];
+function s6(t){
+ const h=P(t,23.5,23.85); T('s6h',{y:(1-oc(h))*-300});
+ document.querySelectorAll('.trk').forEach((e,i)=>{const k=P(t,TRT[i],TRT[i]+.4);T(e,{s:ob(k),r:(i%2?2:-2)*(1-k)*4+(i%2?1:-1),o:k>0?1:0})});
+ const c=P(t,28.3,28.6); T('choice',{s:1+(1-oc(c))*2,r:-6,o:c>0?1:0});
+}
+const STT=[29.8,30.5,31.2,32.0];
+function s7(t){
+ const lk=oc(P(t,29.7,32.3)); $('line').style.height=(1010*lk)+'px';
+ T('runner',{y:lk*1000+Math.abs(Math.sin(t*10))*-14});
+ document.querySelectorAll('.stp').forEach((e,i)=>{const k=P(t,STT[i],STT[i]+.4);const sc=e.querySelector('.sc'),nd=e.querySelector('.nd');T(sc,{x:(1-oc(k))*900,r:(i%2?1.5:-1.5)});nd.style.background=k>0?STEPS[i][2]:'#0d1a66';T(nd,{s:k>0&&k<1?1+.4*Math.sin(k*Math.PI):1,r:45})});
+}
+function s8(t){
+ const k=P(t,33.5,34.1); T('ticket',{y:(1-oc(k))*1500,r:-3+(1-k)*12});
+ pop('tdate',t,34.2,.4); pop('tvenue',t,35.8,.45);
+ const p=P(t,36.6,37.0); T('pin',{y:-(1-oc(p))*300+Math.sin(t*5)*6*(p>=1),o:p>0?1:0});
+ $('barcode').style.clipPath=`inset(0 ${100-P(t,34.4,35.2)*100}% 0 0)`;
+}
+function s9(t){
+ const q=P(t,38.6,39.0); T('s9q',{s:ob(q),o:q>0?1:0,r:-2});
+ slideUp('browser',t,39.1,.5,900);
+ typeTxt('url9','hackfest.cyberiumtech.com.np/showcase',t,39.6,32);
+ pop('live',t,40.6,.35,{r:-3}); $('dot').style.opacity=Math.floor(t*3)%2?1:.25;
+ slideUp('sc1',t,40.9,.45,60); slideUp('sc2',t,41.4,.4,40);
+}
+function s10(t){
+ $('press').style.opacity=t<44.3?(Math.floor(t*4)%2?1:.15):0;
+ const b=P(t,44.2,44.6); T('btn',{s:ob(b),o:b>0?1:0});
+ const press=t>45.15&&t<45.35; T('btnTop',{y:press?20:0});
+ const c=P(t,44.5,45.15); T('cursor',{x:-(1-Math.pow(1-c,2))*360,y:-(1-Math.pow(1-c,2))*420,s:press?.85:1,o:c>0?1:0});
+ const s=P(t,45.45,45.7); T('stamp',{s:1+(1-oc(s))*2.5,r:-8,o:s>0?1:0});
+ typeTxt('url10','hackfest.cyberiumtech.com.np/register',t,45.8,40);
+ const y=P(t,46.3,46.7); T('turn',{s:ob(y),o:y>0?1:0});
+}
+function s11(t){
+ document.querySelectorAll('.cf').forEach(e=>{const d=+e.dataset.d,tt=t-47.6-d*.3;if(tt<0){e.style.opacity=0;return}e.style.opacity=1;e.style.left=(+e.dataset.x+Math.sin(tt*3+d)*40)+'px';e.style.top=(-60+tt*e.dataset.v)%2000+'px';e.style.transform=`rotate(${+e.dataset.r+tt*200}deg)`});
+ const a=P(t,47.6,47.95); T('e1',{s:ob(a),r:-2,o:a>0?1:0});
+ slideUp('e2',t,48.0,.35,30);
+ pop('ex',t,48.3,.35,{r:(t-48)*40});
+ const n=P(t,48.4,48.85); T('e3',{s:ob(n),r:2,o:n>0?1:0});
+ pop('e4',t,49.0,.4,{r:-2});
+ const l=P(t,50.4,50.8); T('e5',{s:ob(l),o:l>0?1:0});
+ slideUp('e6',t,49.6,.4,60); slideUp('e7',t,49.9,.4,60);
+}
+document.fonts.ready.then(()=>{Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))).then(()=>{seek(0);window.READY=true})});
+</script>
+</body></html>
