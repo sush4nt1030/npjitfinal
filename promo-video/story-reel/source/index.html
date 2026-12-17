@@ -18,7 +18,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 svg.pix{shape-rendering:crispEdges;display:block}
 /* subtitle */
 #sub{position:absolute;left:60px;right:60px;top:1500px;text-align:center;z-index:50}
-#sub span{display:inline-block;background:var(--ink);color:#fff;font-family:'Mukta';font-weight:800;font-size:50px;line-height:1.25;padding:10px 28px 14px;border-radius:4px;box-shadow:8px 8px 0 var(--y)}
+#sub span{display:inline-block;background:var(--ink);color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:46px;line-height:1.25;padding:10px 28px 14px;border-radius:4px;box-shadow:8px 8px 0 var(--y)}
 #bar{position:absolute;top:44px;left:40px;right:40px;height:12px;display:flex;gap:8px;z-index:60}
 #bar i{flex:1;background:#ffffff55;border:2px solid #111;position:relative;overflow:hidden}
 #bar i b{position:absolute;left:0;top:0;bottom:0;background:#111}
@@ -255,17 +255,17 @@ function typeTxt(el,txt,t,t0,cps=26){const n=Math.floor(Math.max(0,t-t0)*cps);el
 const CUTS=[0,5,10,12.5,18.5,23.5,29.5,33.5,38.5,43,47.5,54];
 const DUR=54;
 const SUBS=[
- [0.5,4.7,'नेपालगन्जको एउटा सानो कोठा। एउटा विद्यार्थी, र एउटा ठूलो आइडिया।'],
- [5.3,9.65,'तर प्रश्न एउटै थियो — यो आइडिया कहाँ बनाउने? कसलाई देखाउने?'],
- [10.3,12.1,'अब, जवाफ आइसकेको छ!'],
- [12.8,18.4,'ह्याकफेस्ट २०२६ — प्रोभिन्सियल ह्याकाथन बाँके। नेपालगन्जमै, पहिलो पटक!'],
- [18.8,22.9,'३६ घण्टा, नन-स्टप। साथीहरूसँग टिम बनाउनुहोस्, र सुरु गर्नुहोस्।'],
- [23.8,29.35,'एआई, वेब३, साइबर सेक्युरिटी, फिनटेक, एडटेक, हेल्थटेक — छनोट तपाईंको।'],
- [29.8,32.8,'आइडियाबाट प्रोटोटाइप, प्रोटोटाइपबाट लाइभ डेमो!'],
- [33.8,38.2,'डिसेम्बर २४–२६, लुम्बिनी प्राविधिक विश्वविद्यालय, नेपालगन्ज।'],
- [38.8,42.5,'स्कुलका विद्यार्थी हुनुहुन्छ? स्कुल प्रोजेक्ट शोकेस पनि खुला छ!'],
- [43.3,46.3,'रजिस्ट्रेसन खुला छ। अब, तपाईंको पालो!'],
- [47.8,51.9,'निस्क, ह्याकफेस्टको कम्युनिटी पार्टनर। आउनुहोस्, सँगै बनाऔं!']];
+ [0.5,3.92,'A small room in Nepalgunj. One student. One big idea.'],
+ [5.3,8.57,'But one question remained: where do I build it? Who will see it?'],
+ [10.3,11.66,'Now, the answer is here!'],
+ [12.8,18.38,'HackFest 2026 — Provincial Hackathon, Banke. For the first time, right here in Nepalgunj!'],
+ [18.8,22.54,'36 hours, non-stop. Build your team and start creating.'],
+ [23.8,29.12,'AI, Web3, Cybersecurity, FinTech, EdTech, HealthTech — the choice is yours.'],
+ [29.8,33.03,'From idea to prototype. From prototype to live demo!'],
+ [33.8,38.47,'December 24–26. Lumbini Technological University, Nepalgunj.'],
+ [38.8,41.98,'School students? The School Project Showcase is live too!'],
+ [43.3,45.85,'Registration is open. Now, it’s your turn!'],
+ [47.8,51.47,'NISC, proud Community Partner of HackFest. Let’s build together!']];
 const WIPEC=[['#111','#FFD60A'],['#111','#FFD60A'],['#111','#2B59FF'],['#FF4FA3','#111'],['#2EE59D','#111'],['#FFD60A','#111'],['#FF4FA3','#111'],['#2B59FF','#111'],['#2EE59D','#111'],['#FFD60A','#111']];
 const scenes=[...document.querySelectorAll('.scene')];
 const SHAKES=[[12.5,.45,34],[11.0,.25,14],[45.2,.3,18],[45.6,.35,24],[2.9,.25,10]];

@@ -170,7 +170,7 @@ sf.write('music.wav', mix.astype(np.float32), SR)
 STARTS = [0.5, 5.3, 10.3, 12.8, 18.8, 23.8, 29.8, 33.8, 38.8, 43.3, 47.8]
 voice = np.zeros(N)
 for i, st in enumerate(STARTS):
-    a, vsr = sf.read(f'vo/l{i:02d}.wav', dtype='float32')
+    a, vsr = sf.read(f'vo_en/l{i:02d}.wav', dtype='float32')
     a = resample_poly(a, SR, vsr); j = int(st * SR); voice[j:j + len(a)] += a[:N - j]
 sf.write('voice.wav', voice.astype(np.float32), SR)
 print('ok')
