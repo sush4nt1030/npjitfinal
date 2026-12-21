@@ -11,6 +11,7 @@
   var t = ui.OPP_TYPES[o.type] || ui.OPP_TYPES.other;
   var title = P(o.title) || 'Opportunity';
   N.setTitle(title, P(o.description));
+  N.breadcrumbLd([['Opportunities', 'opportunities/']], title);
   var dl = ui.deadline(o);
   var apply = o.applyUrl && dl.state !== 'closed' ? '<a class="btn btn--primary btn--lg" href="' + E(o.applyUrl) + '">Apply on the official site ' + I('external') + '</a>' : '';
 

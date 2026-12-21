@@ -9,7 +9,8 @@
     return;
   }
   var title = P(p.title) || 'Project';
-  N.setTitle(title, P(p.tagline));
+  N.setTitle(title, P(p.tagline), p.cover);
+  N.breadcrumbLd([['Projects', 'projects/']], title);
   var shots = (p.screenshots || []).map(function (s, i) { return { src: U(s), alt: title + ' screenshot ' + (i + 1), title: title }; });
   var links = (p.github ? '<a class="btn btn--primary" href="' + E(p.github) + '">' + I('github') + 'GitHub repository</a>' : '') +
     (p.demo ? '<a class="btn btn--secondary" href="' + E(p.demo) + '">' + I('external') + 'Live demo</a>' : '');

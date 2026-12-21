@@ -68,14 +68,57 @@
     if (!p.length) return '';
     return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
   };
-  N.setTitle = function (title, desc) {
-    doc.title = title + ' · NISC';
-    if (desc) {
-      var m = N.qs('meta[name="description"]');
-      if (m) m.setAttribute('content', desc);
-    }
+  /* ---------- SEO: per-item title, description, canonical, social tags, structured data ---------- */
+  N.SITE_URL = 'https://www.nepalgunjitcommunity.com';
+  function setMeta(attr, key, value) {
+    if (!value) return;
+    var m = N.qs('meta[' + attr + '="' + key + '"]');
+    if (!m) { m = doc.createElement('meta'); m.setAttribute(attr, key); doc.head.appendChild(m); }
+    m.setAttribute('content', value);
+  }
+  /** Absolute URL of this page, keeping only the ?id= that selects the item. */
+  N.pageUrl = function () {
+    var id = N.param('id');
+    var path = (doc.body && doc.body.getAttribute('data-path')) || location.pathname.replace(/^\//, '');
+    return N.SITE_URL + '/' + path.replace(/(^|\/)index\.html$/, '$1') + (id ? '?id=' + encodeURIComponent(id) : '');
+  };
+  N.absUrl = function (u) {
+    if (!u) return '';
+    if (/^https?:\/\//i.test(u)) return u;
+    return N.SITE_URL + '/' + String(u).replace(/^(\.\.\/)+|^\.\//, '').replace(/^\//, '');
+  };
+  N.setTitle = function (title, desc, image) {
+    var full = title + ' · NISC Nepalgunj';
+    doc.title = full;
+    desc = desc ? N.plain(desc).slice(0, 300) : '';
+    if (desc) setMeta('name', 'description', desc);
+    setMeta('property', 'og:title', full);
+    setMeta('name', 'twitter:title', full);
+    setMeta('property', 'og:description', desc);
+    setMeta('name', 'twitter:description', desc);
+    if (image) { setMeta('property', 'og:image', N.absUrl(image)); setMeta('name', 'twitter:image', N.absUrl(image)); }
+    var url = N.pageUrl();
+    setMeta('property', 'og:url', url);
+    var c = N.qs('link[rel="canonical"]');
+    if (!c) { c = doc.createElement('link'); c.rel = 'canonical'; doc.head.appendChild(c); }
+    c.href = url;
     var crumb = N.qs('[data-crumb-current]');
     if (crumb) crumb.textContent = title;
+  };
+  /** Add (or replace) a JSON-LD block for search engines. */
+  N.jsonLd = function (key, data) {
+    if (!data) return;
+    var s = N.qs('script[data-ld="' + key + '"]');
+    if (!s) { s = doc.createElement('script'); s.type = 'application/ld+json'; s.setAttribute('data-ld', key); doc.head.appendChild(s); }
+    s.textContent = JSON.stringify(data);
+  };
+  N.ORG_LD = { '@type': 'Organization', name: 'Nepalgunj IT Students Community', alternateName: 'NISC', url: 'https://www.nepalgunjitcommunity.com/' };
+  /** Breadcrumb trail: list of [name, relative-url] pairs; the current page is added last. */
+  N.breadcrumbLd = function (trail, current) {
+    var items = [['Home', '']].concat(trail || []);
+    var list = items.map(function (t, i) { return { '@type': 'ListItem', position: i + 1, name: t[0], item: N.SITE_URL + '/' + t[1] }; });
+    list.push({ '@type': 'ListItem', position: list.length + 1, name: current, item: N.pageUrl() });
+    N.jsonLd('breadcrumb', { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list });
   };
 
   /* ---------- Dates (always shown in Nepal Time) ---------- */

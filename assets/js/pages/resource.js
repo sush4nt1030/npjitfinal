@@ -11,6 +11,7 @@
   }
   var c = ui.category(r.category);
   N.setTitle(r.title, r.summary);
+  N.breadcrumbLd([['Learning Hub', 'resources/']], r.title);
   var open = r.url ? '<a class="btn btn--primary btn--lg" href="' + E(r.url) + '">Open resource ' + I('external') + '</a>' : '';
 
   var html = '<section class="page-hero"><div class="container"><div class="page-hero__inner">' +

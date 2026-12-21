@@ -10,7 +10,25 @@
     return;
   }
   var name = N.eventName(e);
-  N.setTitle(name, P(e.summary));
+  N.setTitle(name, P(e.summary), e.banner || e.poster);
+  (function () {
+    var venue = P(e.venue);
+    if (!e.start || !venue || venue === 'N/A') { N.breadcrumbLd([['Events', 'events/']], name); return; }
+    var stLd = N.eventStatus(e);
+    var ld = {
+      '@context': 'https://schema.org', '@type': 'Event', name: name, description: P(e.summary),
+      startDate: e.start, endDate: e.end || e.start, url: N.pageUrl(),
+      eventStatus: e.cancelled ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: venue.split(',')[0], address: { '@type': 'PostalAddress', streetAddress: venue, addressLocality: /Nepalgunj/i.test(venue) ? 'Nepalgunj' : undefined, addressCountry: 'NP' } },
+      image: [e.banner, e.poster].filter(Boolean).map(N.absUrl),
+      organizer: { '@type': 'Organization', name: P(e.organizer) || 'Nepalgunj IT Students Community', url: (e.website && e.website.href) || N.SITE_URL + '/' }
+    };
+    if (e.registration && e.registration.url) ld.offers = { '@type': 'Offer', url: e.registration.url, availability: N.regOpen(e) ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' };
+    if (!/NISC|Nepalgunj IT Students/i.test(ld.organizer.name)) ld.contributor = N.ORG_LD;
+    N.jsonLd('event', ld);
+    N.breadcrumbLd([['Events', 'events/']], name);
+  })();
   var st = N.eventStatus(e);
   var open = N.regOpen(e);
   var start = N.parseDate(e.start);
