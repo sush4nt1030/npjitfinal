@@ -1,0 +1,27 @@
+name: SEO (sitemap, meta tags)
+# Rebuilds sitemap.xml, robots.txt and page meta tags whenever content or pages change,
+# for example after an edit in the admin panel.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', '**.html', 'tools/seo.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/seo.py
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A sitemap.xml robots.txt '*.html'
+            git commit -m "Update sitemap and SEO tags"
+            git push
+          fi

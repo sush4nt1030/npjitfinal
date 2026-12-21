@@ -12,7 +12,15 @@
     return;
   }
   var title = P(u.title);
-  N.setTitle(title, P(u.excerpt));
+  N.setTitle(title, P(u.excerpt), u.image);
+  N.jsonLd('article', {
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: title.slice(0, 110), description: P(u.excerpt),
+    datePublished: u.date || undefined, dateModified: u.date || undefined, mainEntityOfPage: N.pageUrl(),
+    image: [N.absUrl(u.image || 'assets/img/brand/og-image.jpg')],
+    author: { '@type': 'Organization', name: P(u.author) || 'NISC Team', url: N.SITE_URL + '/' },
+    publisher: { '@type': 'Organization', name: 'Nepalgunj IT Students Community', logo: { '@type': 'ImageObject', url: N.SITE_URL + '/assets/img/brand/nisc-logo-480.png' } }
+  });
+  N.breadcrumbLd([['NISC Updates', 'updates/']], title);
   var newer = list[idx - 1], older = list[idx + 1];
 
   var html = '<section class="page-hero"><div class="container container--narrow"><div class="page-hero__inner">' +

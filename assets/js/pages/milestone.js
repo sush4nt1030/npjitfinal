@@ -17,6 +17,7 @@
   var phaseIdx = T.phases.indexOf(phase);
   var title = P(m.title) || 'Upcoming milestone';
   N.setTitle(title, P(m.summary));
+  N.breadcrumbLd([['Our Journey', 'discover/our-journey.html']], title);
   var d = N.parseDate(m.date);
   var dateHtml = m.dateText ? F(m.dateText) : (d ? N.fmtDateLong(d) : '');
   var ev = m.event && N.events ? ui.byId(N.events, m.event) : null;

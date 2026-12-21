@@ -10,7 +10,8 @@
     return;
   }
   var title = P(s.title) || 'Student story';
-  N.setTitle(title, P(s.quote));
+  N.setTitle(title, P(s.quote), s.photo);
+  N.breadcrumbLd([['Community', 'community/'], ['Stories', 'community/stories.html']], title);
   var ev = s.event && N.events ? ui.byId(N.events, s.event) : null;
 
   var html = '<section class="page-hero"><div class="container container--narrow"><div class="page-hero__inner">' +

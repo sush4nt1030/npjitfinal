@@ -14,7 +14,11 @@
   var role = ui.role(m.role);
   var roleTitle = role.title || m.roleTitle || '';
   var name = P(m.name) || roleTitle;
-  N.setTitle(name, roleTitle + ' at NISC');
+  N.setTitle(name, roleTitle + ' at NISC, the Nepalgunj IT Students Community.', m.photo);
+  N.jsonLd('person', { '@context': 'https://schema.org', '@type': 'Person', name: name, jobTitle: roleTitle || undefined, url: N.pageUrl(),
+    image: m.photo ? N.absUrl(m.photo) : undefined, worksFor: N.ORG_LD,
+    sameAs: Object.keys(m.links || {}).map(function (k) { return m.links[k]; }).filter(function (v) { return typeof v === 'string' && /^https?:/.test(v); }) });
+  N.breadcrumbLd([['Team', 'team/']], name);
   var photo = m.photo ? '<img src="' + U(m.photo) + '" alt="' + E(m.photoAlt || 'Portrait of ' + name) + '">' : '<img src="' + U('assets/img/illustrations/avatar.svg') + '" alt="">';
   var social = N.socialLinks(m.links || {}, 'btn btn--secondary btn--sm');
 
