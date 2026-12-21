@@ -166,7 +166,7 @@
     app_title: 'NISC Site Admin',
     site_url: 'https://www.nepalgunjitcommunity.com',
     display_url: new URL('../', location.href).href,
-    logo_url: new URL('../assets/img/brand/nisc-mark-256.png', location.href).href,
+    logo_url: new URL('../assets/img/brand/nisc-logo-square-256.png', location.href).href,
     media_folder: '/assets/img', public_folder: '/assets/img',
     publish_mode: 'simple', collections
   } }).then(() => document.getElementById('startup').remove()).catch(error => {
