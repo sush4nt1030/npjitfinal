@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0B0B0F;--lime:#D4FF3A;--or:#FF4D1A;--w:#F5F5F0;--g:#8A8A92}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--w)}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.abs{position:absolute}
+.an{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:1px}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.int{font-family:'Inter',sans-serif;font-weight:900}
+.c{left:0;right:0;text-align:center}
+.lime{color:var(--lime)}.or{color:var(--or)}
+.stroke{color:transparent;-webkit-text-stroke:3px var(--w)}
+.mask{overflow:hidden;display:block}
+.mask>span{display:block}
+.pill{display:inline-block;border:3px solid currentColor;border-radius:60px;padding:10px 28px;font-family:'JetBrains Mono';font-weight:700;font-size:30px;letter-spacing:3px}
+/* HUD */
+#hud{position:absolute;inset:0;z-index:40;pointer-events:none}
+#hud .corner{position:absolute;width:60px;height:60px;border-color:#ffffff55;border-style:solid}
+#hud .mono{position:absolute;font-size:24px;color:#ffffffaa}
+#grain{position:absolute;inset:0;z-index:45;opacity:.10;mix-blend-mode:screen}
+#vig{position:absolute;inset:0;z-index:44;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#000a 100%)}
+#shutter{position:absolute;inset:0;z-index:50;display:none}
+#shutter i{position:absolute;left:-10%;width:120%;height:200px;background:var(--lime)}
+.bandwrap{position:absolute;left:-40px;width:1200px;height:110px;background:var(--lime);color:#0B0B0F;overflow:hidden;display:flex;align-items:center}
+.band{white-space:nowrap;font-family:'Anton';font-size:70px;letter-spacing:2px}
+</style></head>
+<body><div id="stage"><div id="cam">
+
+<!-- S1 countdown -->
+<div class="scene" id="s1">
+  <div class="abs" id="scan" style="left:0;right:0;height:3px;background:var(--lime);box-shadow:0 0 30px var(--lime);opacity:.6"></div>
+  <div class="abs c mono" id="s1k" style="top:470px;font-size:34px;color:var(--lime)">● HACKFEST 2026 · KICK-OFF IN</div>
+  <div class="abs c an" id="clock" style="top:560px;font-size:250px;letter-spacing:4px"></div>
+  <div class="abs c mono" id="s1u" style="top:800px;font-size:28px;color:var(--g)">HRS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SEC</div>
+  <div class="abs c" id="oneday" style="top:930px"><span class="an" style="display:inline-block;background:var(--lime);color:#0B0B0F;font-size:230px;padding:10px 40px 0">1 DAY</span></div>
+  <div class="abs c an stroke" id="left" style="top:1180px;font-size:230px">LEFT.</div>
+</div>
+
+<!-- S2 logo -->
+<div class="scene" id="s2">
+  <div class="abs" id="lb" style="left:0;right:0;top:560px;height:420px;background:var(--lime)"></div>
+  <img class="abs" id="logo" src="hackfest-logo.png" style="left:90px;top:620px;width:900px">
+  <div class="abs c mono" id="s2a" style="top:1040px;font-size:38px">PROVINCIAL HACKATHON</div>
+  <div class="abs" id="s2band" style="left:0;top:1120px;width:3000px;white-space:nowrap"><span class="an stroke" style="font-size:300px">BANKE · BANKE · BANKE · BANKE · </span></div>
+  <div class="abs c mono" id="s2b" style="top:420px;font-size:30px;color:var(--g)">DEC 24 — 26 · NEPALGUNJ, BANKE</div>
+</div>
+
+<!-- S3 36 hours -->
+<div class="scene" id="s3">
+  <svg class="abs" id="ring" style="left:140px;top:300px" width="800" height="800" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="370" fill="none" stroke="#ffffff18" stroke-width="16"/>
+    <circle id="arc" cx="400" cy="400" r="370" fill="none" stroke="#D4FF3A" stroke-width="16" stroke-linecap="butt" stroke-dasharray="2325" stroke-dashoffset="2325" transform="rotate(-90 400 400)"/>
+    <g id="ticks"></g>
+  </svg>
+  <div class="abs c an" id="n36" style="top:420px;font-size:480px">36</div>
+  <div class="abs c mono" id="hrs" style="top:900px;font-size:40px;color:var(--lime)">HOURS · NON-STOP</div>
+  <div class="bandwrap" id="band3" style="top:1240px;transform:rotate(-4deg)"><div class="band" id="b3">LUMBINI TECHNOLOGICAL UNIVERSITY ✦ NEPALGUNJ ✦ BANKE ✦ LUMBINI TECHNOLOGICAL UNIVERSITY ✦ NEPALGUNJ ✦ BANKE ✦</div></div>
+  <div class="bandwrap" id="band3b" style="top:1370px;transform:rotate(3deg);background:var(--or);color:#fff"><div class="band" id="b3b">CODE ✦ BUILD ✦ PITCH ✦ CODE ✦ BUILD ✦ PITCH ✦ CODE ✦ BUILD ✦ PITCH ✦</div></div>
+</div>
+
+<!-- S4 tracks -->
+<div class="scene" id="s4">
+  <div class="abs mono" id="s4h" style="left:80px;top:250px;font-size:34px;color:var(--lime)">/ CHOOSE YOUR TRACK</div>
+  <div class="abs" id="trk" style="left:80px;top:330px;right:80px"></div>
+</div>
+
+<!-- S5 eligibility -->
+<div class="scene" id="s5">
+  <div class="abs" id="half1" style="left:0;top:0;width:1080px;height:960px;background:var(--lime);color:#0B0B0F">
+    <div class="abs mono" style="left:80px;top:280px;font-size:32px">OPEN TO</div>
+    <div class="abs an" style="left:70px;top:340px;font-size:400px">+2</div>
+    <div class="abs mono" style="left:80px;top:760px;font-size:34px">STUDENTS</div>
+  </div>
+  <div class="abs" id="half2" style="left:0;top:960px;width:1080px;height:960px">
+    <div class="abs an" style="right:70px;top:60px;font-size:230px;text-align:right">BACHE-<br>LOR'S</div>
+    <div class="abs mono" style="right:80px;top:500px;font-size:34px;color:var(--lime)">STUDENTS</div>
+    <div class="abs" id="team" style="left:80px;top:600px;width:920px;height:200px"></div>
+  </div>
+</div>
+
+<!-- S6 showcase -->
+<div class="scene" id="s6">
+  <div class="abs c" id="live" style="top:330px"><span class="pill" style="color:var(--or)"><i id="dot" style="display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--or);margin-right:14px"></i>NOW LIVE</span></div>
+  <div class="abs c an" style="top:450px;font-size:190px"><span class="mask" id="m1"><span>SCHOOL</span></span><span class="mask" id="m2"><span class="lime">PROJECT</span></span><span class="mask" id="m3"><span class="stroke">SHOWCASE</span></span></div>
+  <div class="abs c mono" id="s6u" style="top:1080px;font-size:34px"><span style="border:3px solid #fff;padding:18px 26px;display:inline-block" id="u6"></span></div>
+  <div class="abs c mono" id="s6s" style="top:1220px;font-size:30px;color:var(--g)">FOR SCHOOL STUDENTS & THEIR PROJECTS</div>
+</div>
+
+<!-- S7 organiser + partner -->
+<div class="scene" id="s7">
+  <div class="abs mono" id="o1" style="left:80px;top:300px;font-size:32px;color:var(--g)">ORGANISED BY</div>
+  <div class="abs an" id="o2" style="left:76px;top:350px;font-size:150px">CYBERIUM<br><span class="lime">TECHNOLOGIES</span></div>
+  <div class="abs" id="oline" style="left:80px;top:700px;height:4px;width:920px;background:#ffffff33"></div>
+  <div class="abs mono" id="p1" style="left:80px;top:760px;font-size:32px;color:var(--g)">OFFICIAL COMMUNITY PARTNER</div>
+  <div class="abs" id="p2" style="left:80px;top:820px;width:920px;height:430px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="nisc-logo.png" style="width:700px"></div>
+  <div class="abs mono" id="p3" style="left:80px;top:1290px;font-size:28px">NEPALGUNJ IT STUDENTS COMMUNITY</div>
+</div>
+
+<!-- S8 register -->
+<div class="scene" id="s8">
+  <div class="abs" id="regbg" style="inset:0;background:var(--lime)"></div>
+  <div class="abs mono" id="r0" style="left:80px;top:260px;font-size:34px;color:#0B0B0F">REGISTRATION</div>
+  <div class="abs an" id="r1" style="left:70px;top:310px;font-size:330px;color:#0B0B0F">OPEN</div>
+  <div class="abs an" id="r2" style="left:70px;top:610px;font-size:330px;color:transparent;-webkit-text-stroke:4px #0B0B0F">NOW.</div>
+  <div class="abs" id="r3" style="left:80px;top:950px;right:80px;background:#0B0B0F;color:#fff;padding:36px 40px">
+    <div class="mono" style="font-size:26px;color:var(--lime)">DEC 24 — 26 · 2026</div>
+    <div class="an" style="font-size:96px;margin-top:10px">LTU, NEPALGUNJ</div>
+  </div>
+  <div class="abs mono" id="r4" style="left:80px;top:1250px;right:80px;font-size:33px;color:#0B0B0F;border:4px solid #0B0B0F;padding:24px 30px"><span id="u8"></span></div>
+  <div class="abs" id="arrow" style="left:80px;top:1360px;font-family:'Anton';font-size:120px;color:#0B0B0F">→→→</div>
+</div>
+
+<!-- S9 end -->
+<div class="scene" id="s9">
+  <img class="abs" id="e1" src="hackfest-logo.png" style="left:140px;top:420px;width:800px">
+  <div class="abs c an" id="e2" style="top:720px;font-size:230px">BUILD <span class="lime">IT.</span></div>
+  <div class="abs c mono" id="e3" style="top:960px;font-size:32px">DEC 24—26 · LUMBINI TECHNOLOGICAL UNIVERSITY</div>
+  <div class="abs c mono" id="e4" style="top:1020px;font-size:32px;color:var(--lime)">HACKFEST.CYBERIUMTECH.COM.NP</div>
+  <div class="abs" id="e5" style="left:340px;top:1150px;width:400px;height:200px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="nisc-logo.png" style="width:330px"></div>
+  <div class="abs c mono" id="e6" style="top:1375px;font-size:24px;color:var(--g)">COMMUNITY PARTNER</div>
+</div>
+
+</div>
+<div id="hud">
+  <div class="corner" style="left:40px;top:40px;border-width:4px 0 0 4px"></div>
+  <div class="corner" style="right:40px;top:40px;border-width:4px 4px 0 0"></div>
+  <div class="corner" style="left:40px;bottom:40px;border-width:0 0 4px 4px"></div>
+  <div class="corner" style="right:40px;bottom:40px;border-width:0 4px 4px 0"></div>
+  <div class="mono" style="left:120px;top:58px">HACKFEST/26</div>
+  <div class="mono" id="rec" style="right:120px;top:58px"><span id="recdot" style="color:#FF4D1A">●</span> NPJ 28.05°N 81.62°E</div>
+  <div class="mono" id="tc" style="left:120px;bottom:58px"></div>
+  <div class="mono" id="sc" style="right:120px;bottom:58px"></div>
+</div>
+<div id="vig"></div>
+<canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<div id="shutter"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3), oq=x=>1-Math.pow(1-x,5), io=x=>x<.5?16*x**5:1-Math.pow(-2*x+2,5)/2;
+const ob=x=>{const c1=1.7,c3=c1+1;return x<=0?0:1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function T(el,o){el=typeof el==='string'?$(el):el;const s=o.s===undefined?1:o.s;el.style.transform=`translate(${o.x||0}px,${o.y||0}px) rotate(${o.r||0}deg) scale(${o.sx===undefined?s:o.sx},${o.sy===undefined?s:o.sy})`;if(o.o!==undefined)el.style.opacity=o.o;if(o.b!==undefined)el.style.filter=o.b?`blur(${o.b}px)`:'none'}
+function rise(el,t,t0,d=.5,dist=140){const k=oq(P(t,t0,t0+d));T(el,{y:(1-k)*dist,o:cl(k*2),b:(1-k)*12})}
+function maskUp(el,t,t0,d=.55){const k=oq(P(t,t0,t0+d));el=$(el);el.firstElementChild.style.transform=`translateY(${(1-k)*105}%)`}
+function type(el,s,t,t0,cps=30){const n=Math.max(0,Math.floor((t-t0)*cps));$(el).textContent=s.slice(0,n)+(n<s.length&&n>0?'_':'')}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const CUTS=[0,4,8,12,18,22,26,30,36,40];const DUR=40;
+const scenes=[...document.querySelectorAll('.scene')];
+// tracks
+const TR=['AI & ML','WEB3 & BLOCKCHAIN','CYBERSECURITY','FINTECH','EDTECH','HEALTHTECH'];
+const TRT=[12.9,13.5,14.1,14.9,15.6,16.2];
+$('trk').innerHTML=TR.map((n,i)=>`<div class="tr abs" style="left:0;right:0;top:${i*205}px;height:190px;border-top:3px solid #ffffff33;overflow:hidden"><div class="hl abs" style="left:0;top:0;bottom:0;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(0)"></div><div class="row abs" style="left:0;top:28px;display:flex;align-items:baseline;gap:30px"><span class="mono num" style="font-size:30px;color:var(--lime)">0${i+1}</span><span class="an nm" style="font-size:${n.length>14?104:130}px">${n}</span></div></div>`).join('');
+// team dots
+$('team').innerHTML=[0,1,2,3].map(i=>`<div class="tm abs" style="left:${i*150}px;top:40px;width:120px;height:120px;border-radius:50%;border:5px solid var(--lime);background:${['#D4FF3A','#FF4D1A','#F5F5F0','#0B0B0F'][i]}"></div>`).join('')+'<div class="abs mono" id="bt" style="left:640px;top:85px;font-size:30px">← YOUR TEAM</div>';
+// ring ticks
+{let s='';for(let i=0;i<36;i++){const a=i*10*Math.PI/180;s+=`<line x1="${400+Math.cos(a)*330}" y1="${400+Math.sin(a)*330}" x2="${400+Math.cos(a)*(i%3?345:300)}" y2="${400+Math.sin(a)*(i%3?345:300)}" stroke="#ffffff55" stroke-width="4"/>`}$('ticks').innerHTML=s}
+// shutter strips
+$('shutter').innerHTML=Array.from({length:11},(_,i)=>`<i style="top:${i*180-20}px"></i>`).join('');
+// grain tiles
+const gc=$('grain').getContext('2d');const tiles=[];{const r=mulberry(4);for(let k=0;k<6;k++){const im=gc.createImageData(540,960);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}tiles.push(im)}}
+
+function seek(t){
+document.getElementById('stage').style.filter='none';
+ const si=Math.max(0,CUTS.findIndex((c,i)=>t>=c&&t<CUTS[i+1]));
+ scenes.forEach((s,i)=>s.style.display=i===si?'block':'none');
+ // camera: slow push + beat punch (120 BPM)
+ const bt=t%0.5, punch=t>4&&t<38?Math.exp(-bt*14)*.018:0;
+ const local=(t-CUTS[si])/(CUTS[si+1]-CUTS[si]);
+ $('cam').style.transform=`scale(${1.0+local*.04+punch})`;
+ // shutter at cuts
+ const sh=$('shutter');sh.style.display='none';
+ CUTS.slice(1,-1).forEach(c=>{const k=P(t,c-.22,c+.22);if(k>0&&k<1){sh.style.display='block';[...sh.children].forEach((e,i)=>{const kk=cl(k*1.6-(i%2?0:.3));const x=kk<.5?(-1+io(kk*2))*130:(io((kk-.5)*2))*130;e.style.transform=`translateX(${(i%2?-1:1)*x}%)`})}});
+ // HUD
+ const f=Math.floor(t*30);$('tc').textContent=`TC ${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}:${String(f%30).padStart(2,'0')}`;
+ $('sc').textContent=`SCN ${String(si+1).padStart(2,'0')}/09`;
+ $('recdot').style.opacity=Math.floor(t*2)%2?1:.2;
+ gc.putImageData(tiles[f%6],0,0);
+ [s1,s2,s3,s4,s5,s6,s7,s8,s9][si](t);
+}
+function s1(t){
+ $('scan').style.top=(200+((t*700)%1600))+'px';
+ rise('s1k',t,.1,.5,40);
+ // countdown 24:00:00 -> ticks down fast then normal
+ const secs=24*3600-Math.floor(Math.pow(Math.max(0,t-.3),2.2)*900)-Math.floor(t);
+ const h=Math.floor(secs/3600),m=Math.floor(secs%3600/60),s=secs%60;
+ $('clock').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+ rise('clock',t,.2,.5,80); rise('s1u',t,.35,.4,30);
+ const k=P(t,1.6,1.9);T('oneday',{s:1+(1-oq(k))*1.6,o:k>0?1:0});
+ rise('left',t,2.1,.5,120);
+ if(t>3.6){const z=P(t,3.6,4);T('clock',{o:1-z,b:z*20});}
+}
+function s2(t){
+ const k=oq(P(t,4.0,4.45));$('lb').style.clipPath=`inset(0 ${100-k*100}% 0 0)`;
+ const l=P(t,4.3,4.7);T('logo',{s:1.25-.25*oq(l),o:l>0?1:0,b:(1-oq(l))*14});
+ rise('s2a',t,4.8,.45,50); rise('s2b',t,4.5,.45,30);
+ T('s2band',{x:-((t-4)*260)%1700,o:P(t,5.0,5.4)});
+}
+function s3(t){
+ $('arc').style.strokeDashoffset=2325*(1-oc(P(t,8.0,10.5)));
+ const n=Math.round(36*oc(P(t,8.1,9.6)));$('n36').textContent=String(n).padStart(2,'0');
+ T('ring',{r:(t-8)*6});
+ rise('hrs',t,8.9,.45,40);
+ const a=P(t,9.6,10.0);$('band3').style.opacity=a;$('b3').style.transform=`translateX(${-(t-8)*220}px)`;
+ const b=P(t,9.9,10.3);$('band3b').style.opacity=b;$('b3b').style.transform=`translateX(${-1400+(t-8)*240}px)`;
+}
+function s4(t){
+ rise('s4h',t,12.1,.4,30);
+ document.querySelectorAll('.tr').forEach((e,i)=>{const k=oq(P(t,TRT[i]-.25,TRT[i]+.2));T(e.querySelector('.row'),{x:(1-k)*-700,o:k>0?1:0});
+  const h=e.querySelector('.hl');const on=P(t,TRT[i],TRT[i]+.18),off=P(t,TRT[i]+.45,TRT[i]+.7);h.style.transform=`scaleX(${oq(on)*(1-off*0)})`;h.style.transformOrigin=off>0?'right':'left';if(off>0)h.style.transform=`scaleX(${1-oq(off)})`;
+  const active=t>=TRT[i]&&t<TRT[i]+.55;e.querySelector('.nm').style.color=active?'#0B0B0F':'#F5F5F0';e.querySelector('.num').style.color=active?'#0B0B0F':'#D4FF3A'});
+}
+function s5(t){
+ const a=oq(P(t,18.0,18.45));T('half1',{x:(1-a)*-1080});
+ const b=oq(P(t,18.6,19.05));T('half2',{x:(1-b)*1080});
+ document.querySelectorAll('.tm').forEach((e,i)=>{const k=P(t,20.0+i*.15,20.4+i*.15);T(e,{s:ob(k),o:k>0?1:0})});
+ rise('bt',t,20.7,.4,20);
+}
+function s6(t){
+ rise('live',t,22.1,.35,30);$('dot').style.opacity=Math.floor(t*3)%2?1:.25;
+ maskUp('m1',t,22.3);maskUp('m2',t,22.6);maskUp('m3',t,22.9);
+ type('u6','hackfest.cyberiumtech.com.np/showcase',t,23.5,34); rise('s6u',t,23.4,.3,20);
+ rise('s6s',t,24.4,.4,20);
+}
+function s7(t){
+ rise('o1',t,26.1,.35,20);
+ const k=oq(P(t,26.25,26.75));$('o2').style.clipPath=`inset(0 0 ${100-k*100}% 0)`;T('o2',{y:(1-k)*60});
+ $('oline').style.transform=`scaleX(${oq(P(t,27.0,27.6))})`;$('oline').style.transformOrigin='left';
+ rise('p1',t,27.6,.35,20);
+ const p=P(t,27.85,28.3);T('p2',{s:.9+.1*oq(p),o:p}); rise('p3',t,28.4,.35,20);
+}
+function s8(t){
+ const k=oq(P(t,30,30.4));$('regbg').style.clipPath=`circle(${k*150}% at 50% 100%)`;
+ rise('r0',t,30.3,.35,20);
+ const a=P(t,30.45,30.75);T('r1',{sy:ob(a),sx:1,o:a>0?1:0});
+ const b=P(t,30.8,31.1);T('r2',{x:(1-oq(b))*900});
+ rise('r3',t,31.4,.45,120);
+ rise('r4',t,32.6,.35,40); type('u8','hackfest.cyberiumtech.com.np/register',t,32.8,30);
+ T('arrow',{x:((t*400)%140),o:P(t,34.3,34.6)});
+}
+function s9(t){
+ const a=P(t,36.0,36.5);T('e1',{s:1.15-.15*oq(a),o:a,b:(1-oq(a))*16});
+ const b=P(t,36.5,36.8);T('e2',{s:1+(1-oq(b))*.6,o:b>0?1:0});
+ rise('e3',t,37.0,.4,30);rise('e4',t,37.2,.4,30);
+ const c=P(t,37.5,37.9);T('e5',{s:ob(c),o:c>0?1:0});rise('e6',t,37.8,.4,20);
+ const fo=P(t,39.3,40);$('stage').style.filter=`brightness(${1-fo})`;
+}
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>i.onload=r))).then(()=>{seek(0);window.READY=true}));
+</script>
+</body></html>
