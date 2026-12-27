@@ -1,11 +1,123 @@
 [
   {
     "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-pitch-to-judges.jpg",
+    "w": 720,
+    "h": 540,
+    "alt": "A student team presents to three judges in front of the HackFest 2026 banner",
+    "caption": "A team presents to the judges · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-alpenglow.jpg",
+    "w": 589,
+    "h": 391,
+    "alt": "Three members of team Alpenglow, one speaking into a microphone",
+    "caption": "Team Alpenglow · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-access-denied.jpg",
+    "w": 720,
+    "h": 450,
+    "alt": "Team Access Denied presenting beside a large screen",
+    "caption": "Team Access Denied · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-next-gen.jpg",
+    "w": 720,
+    "h": 440,
+    "alt": "Team Next Gen presenting next to a HackFest 2026 stand",
+    "caption": "Team Next Gen, presenting RansomGuard FL · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-the-digital-chor.jpg",
+    "w": 730,
+    "h": 529,
+    "alt": "Team The Digital Chor setting up laptops in front of their slides",
+    "caption": "Team The Digital Chor · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-pass4impact.jpg",
+    "w": 654,
+    "h": 422,
+    "alt": "Team Pass4Impact speaking to the judges at their table",
+    "caption": "Team Pass4Impact · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-medimate.jpg",
+    "w": 654,
+    "h": 416,
+    "alt": "Team Medimate presenting to the judges",
+    "caption": "Team Medimate · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-quantum-minds.jpg",
+    "w": 654,
+    "h": 421,
+    "alt": "Team Quantum Minds, with one member speaking into a microphone",
+    "caption": "Team Quantum Minds · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-neuro-forge.jpg",
+    "w": 720,
+    "h": 480,
+    "alt": "A member of Neuro Forge presents HeatShield AI in front of the HackFest 2026 banner",
+    "caption": "Team Neuro Forge, presenting HeatShield AI · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-judges.jpg",
+    "w": 571,
+    "h": 495,
+    "alt": "Three judges smiling and talking at a table with notebooks and a laptop",
+    "caption": "The judges · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-judges-questions.jpg",
+    "w": 720,
+    "h": 530,
+    "alt": "A judge asks a question into a microphone",
+    "caption": "Questions from the judges · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-team-at-judges-table.jpg",
+    "w": 720,
+    "h": 480,
+    "alt": "A team gathers around the judges’ table",
+    "caption": "A team at the judges’ table · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-judges-table.jpg",
+    "w": 571,
+    "h": 495,
+    "alt": "The three judges reading notes at their table",
+    "caption": "The judges’ table · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
+    "src": "/assets/img/events/hackfest-2026-hall.jpg",
+    "w": 720,
+    "h": 520,
+    "alt": "The event hall during a presentation",
+    "caption": "Inside the hall at Lumbini Technological University · HackFest 2026"
+  },
+  {
+    "album": "hackfest-2026",
     "src": "/assets/img/hackfest.jpg",
     "w": 1254,
     "h": 1254,
     "alt": "HackFest 2026 logo",
-    "caption": "HackFest 2026 · NISC is the official Community Partner"
+    "caption": "HackFest 2026 logo"
   },
   {
     "album": "innex-2026",
