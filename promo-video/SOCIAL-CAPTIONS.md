@@ -131,3 +131,9 @@ Form your team, get ready, and let's build together! 🤝
 36-hour hackathon · 24–26 Dec · Lumbini Technological University, Nepalgunj
 Registration open 👉 hackfest.cyberiumtech.com.np/register
 NISC is the official Community Partner 💙 #HackFest2026
+
+---
+
+## Recap carousel (after the event)
+
+Slides and captions: [hackfest-recap-carousel/CAPTION.md](hackfest-recap-carousel/CAPTION.md)
