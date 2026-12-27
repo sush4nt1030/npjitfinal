@@ -204,17 +204,18 @@
     "id": "hackfest-2026-community-partner",
     "phase": "now",
     "kind": "partnership",
-    "date": "2026-12-11",
-    "dateText": "December 2026",
-    "title": "NISC becomes Community Partner of HackFest 2026",
-    "summary": "Weeks after INNEX, NISC becomes the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, a 36-hour hackathon in Nepalgunj on 24–26 December 2026.",
+    "date": "2026-12-26",
+    "dateText": "24–26 December 2026",
+    "title": "NISC is Community Partner of HackFest 2026, Nepalgunj’s first provincial hackathon",
+    "summary": "Weeks after INNEX, NISC was Community Partner of HackFest 2026: a 36-hour student hackathon at Lumbini Technological University, Nepalgunj, on 24–26 December 2026.",
     "story": [
-      "Only weeks after INNEX 2026, NISC became the official Community Partner of HackFest 2026 – Provincial Hackathon Banke, organised by Cyberium Technologies Pvt. Ltd. This time the hackathon comes to NISC’s home city: Lumbini Technological University, Nepalgunj, on 24–26 December 2026.",
-      "HackFest 2026 is a 36-hour team hackathon for +2 and bachelor’s students, with tracks in AI & Machine Learning, Web3 & Blockchain, Cybersecurity, FinTech, EdTech and HealthTech. It also features a School Project Showcase for school students.",
-      "As Community Partner, NISC is spreading the word across colleges in Nepalgunj, connecting students with registration and the showcase, and helping members find teammates. Two hackathon partnerships in one season show how far the community has come since 2023."
+      "Only weeks after INNEX 2026, a hackathon came to NISC’s home city. HackFest 2026 – Provincial Hackathon Banke, organised by Cyberium Technologies Pvt. Ltd., took place at Lumbini Technological University on 24–26 December 2026. It was Nepalgunj’s first provincial hackathon.",
+      "Student teams spent 36 hours building, then presented their work to a panel of judges. Teams on stage included Alpenglow, Access Denied, Next Gen, The Digital Chor, Pass4Impact, Medimate, Quantum Minds and Neuro Forge.",
+      "As Community Partner, NISC spread the word across colleges in Nepalgunj and connected students with registration and the School Project Showcase. Two hackathon partnerships in one season show how far the community has come since 2023."
     ],
     "people": [
       "Cyberium Technologies Pvt. Ltd. (organiser)",
+      "Lumbini Technological University (venue)",
       "Team NISC"
     ],
     "outcomes": [
@@ -223,7 +224,10 @@
       "A growing role for NISC in the region’s student tech events"
     ],
     "photos": [
-      "/assets/img/hackfest.jpg"
+      "/assets/img/events/hackfest-2026-pitch-to-judges.jpg",
+      "/assets/img/events/hackfest-2026-judges.jpg",
+      "/assets/img/events/hackfest-2026-neuro-forge.jpg",
+      "/assets/img/events/hackfest-2026-pass4impact.jpg"
     ],
     "event": "hackfest-2026-provincial-hackathon-banke",
     "links": [
@@ -232,12 +236,12 @@
         "href": "events/event.html?id=hackfest-2026-provincial-hackathon-banke"
       },
       {
-        "label": "Register on the official website",
-        "href": "https://hackfest.cyberiumtech.com.np/register"
+        "label": "Read the recap",
+        "href": "updates/update.html?id=hackfest-2026-recap"
       },
       {
-        "label": "School Project Showcase",
-        "href": "https://hackfest.cyberiumtech.com.np/showcase"
+        "label": "Official HackFest website",
+        "href": "https://hackfest.cyberiumtech.com.np/"
       }
     ]
   },
